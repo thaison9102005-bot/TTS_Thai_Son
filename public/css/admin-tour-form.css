@@ -1,0 +1,74 @@
+/* Form thêm tour */
+
+.admin-form {
+    padding: 28px;
+}
+
+.form-section {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.form-section h4 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 18px;
+}
+
+.admin-form .form-label {
+    font-weight: 700;
+    color: #334155;
+}
+
+.admin-form .form-control,
+.admin-form .form-select {
+    border-radius: 12px;
+    border: 1px solid #dbe3ef;
+    padding: 11px 13px;
+}
+
+.admin-form .form-control:focus,
+.admin-form .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.12);
+}
+
+.preview-note {
+    margin-top: 14px;
+    background: #e0f2fe;
+    color: #075985;
+    padding: 12px;
+    border-radius: 14px;
+    font-size: 14px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 10px;
+}
+
+@media (max-width: 991px) {
+    .sticky-side {
+        position: static;
+    }
+}
+.image-preview {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.image-preview img {
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid #dbe3ef;
+}

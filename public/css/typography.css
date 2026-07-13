@@ -1,0 +1,452 @@
+/* ===============================
+   VietBlueTour Typography Polish
+================================ */
+
+:root{
+    --font-sans:"Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --text-tight:1.28;
+    --text-body:1.55;
+    --travel-blue:#0276ad;
+    --travel-sky:#0ea5e9;
+    --travel-teal:#14b8a6;
+    --travel-green:#16a34a;
+    --travel-sun:#f59e0b;
+    --travel-orange:#f97316;
+    --travel-coral:#fb7185;
+    --travel-navy:#04385f;
+}
+
+html{
+    font-size:15.5px;
+}
+
+body,
+button,
+input,
+select,
+textarea{
+    font-family:var(--font-sans) !important;
+    letter-spacing:0;
+}
+
+body *:not(i):not([class^="fa-"]):not([class*=" fa-"]){
+    font-family:var(--font-sans) !important;
+}
+
+body{
+    line-height:var(--text-body);
+    font-weight:400;
+    text-rendering:optimizeLegibility;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+    font-family:var(--font-sans) !important;
+    line-height:1.16;
+    font-weight:750;
+    letter-spacing:0;
+}
+
+p,
+li,
+label,
+small,
+span,
+a,
+td,
+th{
+    letter-spacing:0;
+}
+
+strong,
+b{
+    font-weight:700;
+}
+
+button,
+.btn,
+.hero-btn,
+.book-btn,
+.detail-btn,
+.submit-booking,
+.auth-submit,
+.filter-btn,
+.reset-btn{
+    font-weight:650 !important;
+}
+
+nav ul li a,
+.account-dropdown a,
+.top-right a{
+    font-size:14.5px;
+    font-weight:650;
+}
+
+.topbar{
+    font-size:13.5px;
+}
+
+.hero-content h1{
+    font-size:clamp(36px,5vw,56px);
+    line-height:1.08;
+    font-weight:760;
+}
+
+.hero-content p{
+    font-size:clamp(17px,2vw,21px);
+    line-height:1.45;
+}
+
+.title h2,
+.auth-banner-content h1,
+.booking-banner-content h1,
+.all-tour-banner-content h1,
+.domestic-banner-content h1,
+.foreign-banner-content h1,
+.contact-banner-content h1,
+.about-banner-content h1,
+.combo-banner-content h1,
+.team-banner-content h1{
+    font-size:clamp(32px,4vw,44px);
+    line-height:1.12;
+    font-weight:760;
+}
+
+.title p,
+.auth-banner-content p,
+.booking-banner-content p,
+.all-tour-banner-content p,
+.domestic-banner-content p,
+.foreign-banner-content p,
+.contact-banner-content p,
+.about-banner-content p,
+.combo-banner-content p,
+.team-banner-content p{
+    font-size:clamp(15.5px,1.8vw,18px);
+    line-height:1.48;
+}
+
+.service-box h3,
+.tour-content h3,
+.combo-content h3,
+.news-content h3,
+.why-card h3,
+.testimonial-card h3,
+.all-tour-content h3,
+.booking-title h2,
+.auth-title h2{
+    font-size:clamp(20px,2vw,24px);
+    line-height:1.22;
+    font-weight:720;
+}
+
+.service-box p,
+.news-content p,
+.why-card p,
+.testimonial-card p,
+.all-tour-content p,
+.booking-title p,
+.auth-title p,
+.footer-item p{
+    line-height:1.6;
+}
+
+.tour-content span,
+.tour-price span,
+.combo-price span,
+.price strong,
+.summary-price strong,
+.total-box strong,
+.booking-history-meta strong{
+    font-weight:720;
+}
+
+.search-item select,
+.search-item input,
+.filter-item input,
+.filter-item select,
+.auth-group input,
+.booking-form-box input,
+.booking-form-box select,
+.booking-form-box textarea,
+.contact-form input,
+.contact-form textarea{
+    font-size:14.5px;
+}
+
+.detail-hero h1,
+.tour-detail-hero h1,
+.detail-title h1,
+.detail-main h1{
+    font-size:clamp(32px,4vw,44px) !important;
+    line-height:1.14 !important;
+    font-weight:760 !important;
+}
+
+.detail-box h2,
+.departure-box h2,
+.related-title h2{
+    font-size:clamp(24px,3vw,30px) !important;
+    line-height:1.2 !important;
+    font-weight:740 !important;
+}
+
+.booking-summary-card,
+.detail-box,
+.departure-box,
+.auth-card,
+.booking-form-box,
+.booking-summary{
+    font-size:15px;
+}
+
+.admin-main,
+.admin-sidebar,
+.login-page{
+    font-family:var(--font-sans) !important;
+}
+
+.admin-header h1{
+    font-size:26px;
+    line-height:1.18;
+    font-weight:760;
+}
+
+.admin-header p,
+.card-title-row p,
+.admin-user span,
+.admin-table small{
+    line-height:1.45;
+}
+
+.brand-box h4,
+.card-title-row h3,
+.content-card h3{
+    font-weight:740;
+}
+
+.admin-menu a{
+    font-size:14.5px;
+    font-weight:650;
+}
+
+.admin-table thead th{
+    font-size:13.5px;
+    font-weight:700;
+}
+
+.admin-table tbody td{
+    font-size:14.5px;
+}
+
+.stat-card h2{
+    font-size:34px;
+    font-weight:760;
+}
+
+.login-brand h1{
+    font-size:28px;
+    font-weight:760;
+}
+
+/* Site icon polish */
+.top-left i,
+.top-right a i{
+    color:var(--travel-sun) !important;
+}
+
+.login-btn{
+    background:linear-gradient(135deg,var(--travel-blue),var(--travel-sky)) !important;
+    box-shadow:0 12px 26px rgba(14,165,233,.25) !important;
+}
+
+.login-btn:hover{
+    background:linear-gradient(135deg,var(--travel-orange),var(--travel-sun)) !important;
+}
+
+.account-title i{
+    color:var(--travel-sky) !important;
+}
+
+.account-dropdown .fa-id-card{
+    color:var(--travel-blue) !important;
+}
+
+.account-dropdown .fa-suitcase-rolling{
+    color:var(--travel-teal) !important;
+}
+
+.account-dropdown .fa-right-from-bracket{
+    color:var(--travel-orange) !important;
+}
+
+.account-dropdown .fa-right-to-bracket{
+    color:var(--travel-blue) !important;
+}
+
+.account-dropdown .fa-user-plus{
+    color:var(--travel-green) !important;
+}
+
+.account-dropdown .fa-lock{
+    color:var(--travel-sun) !important;
+}
+
+.account-dropdown a:hover i{
+    color:var(--travel-orange) !important;
+}
+
+.service-box{
+    border-radius:18px;
+    border:1px solid rgba(14,165,233,.12);
+}
+
+.service-box i,
+.why-card i{
+    box-shadow:0 12px 24px rgba(4,56,95,.08);
+}
+
+.hotel i{
+    color:var(--travel-coral) !important;
+    background:#fff1f2 !important;
+}
+
+.car i{
+    color:var(--travel-sky) !important;
+    background:#e0f2fe !important;
+}
+
+.visa i{
+    color:var(--travel-orange) !important;
+    background:#fff7ed !important;
+}
+
+.plane i{
+    color:var(--travel-teal) !important;
+    background:#f0fdfa !important;
+}
+
+.why-card:nth-child(1) i{
+    color:var(--travel-sky) !important;
+    background:#e0f2fe !important;
+}
+
+.why-card:nth-child(2) i{
+    color:var(--travel-teal) !important;
+    background:#f0fdfa !important;
+}
+
+.why-card:nth-child(3) i{
+    color:var(--travel-orange) !important;
+    background:#fff7ed !important;
+}
+
+.why-card:nth-child(4) i{
+    color:var(--travel-green) !important;
+    background:#ecfdf5 !important;
+}
+
+.footer-item i{
+    color:#38bdf8 !important;
+}
+
+.footer-logo{
+    background:#012b52 !important;
+    border-radius:0 !important;
+    padding:0 !important;
+    box-shadow:none !important;
+}
+
+.social a:hover i{
+    color:#fff !important;
+}
+
+.contact-btn.hotline{
+    background:linear-gradient(135deg,var(--travel-green),var(--travel-teal)) !important;
+}
+
+.contact-btn.messenger{
+    background:linear-gradient(135deg,#2563eb,var(--travel-sky)) !important;
+}
+
+.floating{
+    right:18px !important;
+    bottom:110px !important;
+    gap:10px !important;
+    z-index:980 !important;
+}
+
+.contact-btn{
+    width:54px !important;
+    height:54px !important;
+    padding:0 !important;
+    justify-content:center !important;
+    gap:0 !important;
+    border-radius:50% !important;
+    box-shadow:0 12px 26px rgba(4,56,95,.18) !important;
+    overflow:hidden !important;
+}
+
+.contact-btn i,
+.contact-btn img{
+    width:38px !important;
+    height:38px !important;
+    min-width:38px !important;
+}
+
+.contact-btn span{
+    width:0 !important;
+    opacity:0 !important;
+    overflow:hidden !important;
+    white-space:nowrap !important;
+    transition:.25s !important;
+}
+
+.contact-btn:hover{
+    width:148px !important;
+    padding:0 12px !important;
+    justify-content:flex-start !important;
+    gap:10px !important;
+    border-radius:999px !important;
+    transform:translateX(-6px) !important;
+}
+
+.contact-btn:hover span{
+    width:auto !important;
+    opacity:1 !important;
+}
+
+.top{
+    background:linear-gradient(135deg,var(--travel-orange),var(--travel-sun)) !important;
+    right:18px !important;
+    bottom:24px !important;
+    width:58px !important;
+    height:58px !important;
+    box-shadow:0 14px 28px rgba(249,115,22,.24) !important;
+}
+
+@media(max-width:768px){
+    html{
+        font-size:15px;
+    }
+
+    .hero-content h1,
+    .title h2,
+    .auth-banner-content h1,
+    .booking-banner-content h1,
+    .all-tour-banner-content h1,
+    .domestic-banner-content h1,
+    .foreign-banner-content h1,
+    .contact-banner-content h1,
+    .about-banner-content h1,
+    .combo-banner-content h1,
+    .team-banner-content h1{
+        font-size:32px;
+    }
+}

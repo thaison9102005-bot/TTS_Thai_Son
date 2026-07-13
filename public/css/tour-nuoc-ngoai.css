@@ -1,0 +1,329 @@
+.foreign-page-banner{
+    height:420px;
+    background:
+        linear-gradient(rgba(0,61,115,.55),rgba(0,61,115,.55)),
+        url("/images/tour-nuoc-ngoai/banner.jpg");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+.foreign-banner-overlay h1{
+    font-size:52px;
+    text-transform:uppercase;
+    margin-bottom:18px;
+    text-shadow:0 5px 15px rgba(0,0,0,.35);
+}
+
+.foreign-banner-overlay p{
+    font-size:21px;
+}
+
+.breadcrumb-box{
+    background:white;
+    padding:18px 0;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+.breadcrumb-box .container{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    font-size:15px;
+}
+
+.breadcrumb-box a{
+    color:#0d6efd;
+    font-weight:600;
+}
+
+.breadcrumb-box span{
+    color:#999;
+}
+
+.breadcrumb-box strong{
+    color:#003d73;
+}
+
+.foreign-filter{
+    padding:45px 0;
+    background:#f4f8fc;
+}
+
+.filter-box{
+    background:white;
+    border-radius:24px;
+    padding:28px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr) 170px;
+    gap:20px;
+    align-items:end;
+    box-shadow:0 15px 35px rgba(0,0,0,.1);
+}
+
+.filter-item label{
+    display:block;
+    margin-bottom:10px;
+    color:#003d73;
+    font-weight:700;
+}
+
+.filter-item input,
+.filter-item select{
+    width:100%;
+    height:48px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    padding:0 14px;
+    outline:none;
+    font-size:15px;
+}
+
+.filter-item input:focus,
+.filter-item select:focus{
+    border-color:#0d6efd;
+}
+
+.filter-btn{
+    height:48px;
+    border:none;
+    border-radius:14px;
+    background:#ff9800;
+    color:white;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.filter-btn:hover{
+    background:#003d73;
+}
+
+.foreign-tour{
+    padding:70px 0 90px;
+    background:#f4f8fc;
+}
+
+.foreign-tour-list{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.foreign-tour-card{
+    background:white;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+    transition:.35s;
+}
+
+.foreign-tour-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 22px 45px rgba(0,0,0,.18);
+}
+
+.tour-img{
+    height:240px;
+    position:relative;
+    overflow:hidden;
+}
+
+.tour-img img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.45s;
+}
+
+.foreign-tour-card:hover .tour-img img{
+    transform:scale(1.1);
+}
+
+.badge-hot,
+.badge-sale{
+    position:absolute;
+    top:18px;
+    padding:7px 13px;
+    border-radius:30px;
+    color:white;
+    font-size:13px;
+    font-weight:700;
+    z-index:5;
+}
+
+.badge-hot{
+    left:18px;
+    background:#ff9800;
+}
+
+.badge-sale{
+    right:18px;
+    background:#e63946;
+}
+
+.foreign-tour-content{
+    padding:25px;
+}
+
+.foreign-tour-content h3{
+    color:#003d73;
+    font-size:23px;
+    margin-bottom:12px;
+}
+
+.rating{
+    color:#ff9800;
+    margin-bottom:14px;
+    font-size:15px;
+}
+
+.rating span{
+    color:#777;
+}
+
+.foreign-tour-content p{
+    color:#555;
+    margin-bottom:10px;
+    line-height:1.5;
+}
+
+.foreign-tour-content i{
+    color:#0d6efd;
+    margin-right:7px;
+}
+
+.slot{
+    display:inline-block;
+    background:#eef7ff;
+    color:#0d6efd !important;
+    padding:7px 13px;
+    border-radius:30px;
+    font-weight:700;
+    margin-top:5px;
+}
+
+.price{
+    margin:18px 0;
+}
+
+.price del{
+    display:block;
+    color:#999;
+    margin-bottom:6px;
+}
+
+.price strong{
+    color:#e63946;
+    font-size:24px;
+}
+
+.tour-actions{
+    display:flex;
+    gap:12px;
+}
+
+.tour-actions a{
+    flex:1;
+    text-align:center;
+    padding:12px 0;
+    border-radius:30px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.book-btn{
+    background:#ff9800;
+    color:white;
+}
+
+.book-btn:hover{
+    background:#003d73;
+}
+
+.detail-btn{
+    background:#0d6efd;
+    color:white;
+}
+
+.detail-btn:hover{
+    background:#ff9800;
+}
+
+.pagination{
+    margin-top:50px;
+    display:flex;
+    justify-content:center;
+    gap:12px;
+}
+
+.pagination a{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:white;
+    color:#003d73;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+    box-shadow:0 8px 20px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.pagination a:hover,
+.pagination a.active{
+    background:#ff9800;
+    color:white;
+}
+
+@media(max-width:1100px){
+    .filter-box{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .foreign-tour-list{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px){
+    .foreign-page-banner{
+        height:320px;
+    }
+
+    .foreign-banner-overlay h1{
+        font-size:34px;
+    }
+
+    .foreign-banner-overlay p{
+        font-size:17px;
+    }
+
+    .filter-box{
+        grid-template-columns:1fr;
+    }
+
+    .foreign-tour-list{
+        grid-template-columns:1fr;
+    }
+
+    .tour-actions{
+        flex-direction:column;
+    }
+}
+.filter-result{
+    width:fit-content;
+    margin:30px auto 0;
+    padding:12px 30px;
+    background:#003d73;
+    color:#fff;
+    font-size:17px;
+    font-weight:600;
+    border-radius:999px;
+    box-shadow:0 10px 25px rgba(0,61,115,.25);
+}

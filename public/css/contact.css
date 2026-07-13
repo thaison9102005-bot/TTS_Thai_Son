@@ -1,0 +1,175 @@
+/* ==========================
+   BANNER LIÊN HỆ
+========================== */
+
+.contact-banner{
+    height:420px;
+    background:
+        linear-gradient(rgba(0,40,80,.55),rgba(0,40,80,.55)),
+        url("/images/banner/contact-banner.jpg");
+    background-size:cover;
+    background-position:center;
+    position:relative;
+}
+
+.contact-banner-overlay{
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#fff;
+    padding-top:120px;
+}
+
+.contact-banner-overlay h1{
+    font-size:52px;
+    margin-bottom:15px;
+}
+
+.contact-banner-overlay p{
+    font-size:20px;
+}
+
+/* ==========================
+   NỘI DUNG LIÊN HỆ
+========================== */
+
+.contact-page{
+    padding:90px 0;
+    background:#f4f8fc;
+}
+
+.contact-wrapper{
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:40px;
+}
+
+.contact-info,
+.contact-form-box{
+    background:#fff;
+    border-radius:22px;
+    padding:35px;
+    box-shadow:0 15px 35px rgba(0,0,0,.1);
+}
+
+.contact-info h2,
+.contact-form-box h2{
+    color:#003d73;
+    margin-bottom:30px;
+    font-size:28px;
+}
+
+/* ==========================
+   THÔNG TIN
+========================== */
+
+.contact-item{
+    display:flex;
+    gap:18px;
+    margin-bottom:28px;
+}
+
+.contact-item i{
+    min-width:56px;
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    background:#0d6efd;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+}
+
+.contact-item h3{
+    color:#003d73;
+    margin-bottom:8px;
+    font-size:19px;
+}
+
+.contact-item p{
+    color:#555;
+    line-height:1.7;
+}
+
+/* ==========================
+   FORM
+========================== */
+
+.contact-form-box input,
+.contact-form-box textarea{
+    width:100%;
+    border:1px solid #ddd;
+    border-radius:12px;
+    padding:15px;
+    margin-bottom:18px;
+    font-size:15px;
+    outline:none;
+}
+
+.contact-form-box input:focus,
+.contact-form-box textarea:focus{
+    border-color:#0d6efd;
+}
+
+.contact-form-box textarea{
+    height:160px;
+    resize:none;
+}
+
+.contact-form-box button{
+    width:100%;
+    height:54px;
+    border:none;
+    border-radius:12px;
+    background:#0d6efd;
+    color:#fff;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.contact-form-box button:hover{
+    background:#ff9800;
+}
+
+/* ==========================
+   BẢN ĐỒ
+========================== */
+
+.contact-map{
+    background:#f4f8fc;
+    padding:0 0 90px;
+}
+
+.contact-map iframe{
+    width:100%;
+    height:430px;
+    border:none;
+    border-radius:22px;
+    box-shadow:0 15px 35px rgba(0,0,0,.1);
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:900px){
+    .contact-wrapper{
+        grid-template-columns:1fr;
+    }
+
+    .contact-banner-overlay h1{
+        font-size:38px;
+    }
+
+    .contact-banner-overlay p{
+        font-size:17px;
+    }
+}

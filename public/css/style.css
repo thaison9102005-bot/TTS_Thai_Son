@@ -1,0 +1,1816 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4f8fc;
+    color:#333;
+}
+
+a{
+    text-decoration:none;
+}
+
+ul{
+    list-style:none;
+}
+
+img{
+    width:100%;
+    display:block;
+}
+
+.container{
+    width:90%;
+    max-width:1300px;
+    margin:auto;
+}
+
+/* TOPBAR */
+.topbar{
+    width:100%;
+    height:42px;
+    background:#003d73;
+    color:white;
+    font-size:14px;
+}
+
+.topbar .container{
+    height:42px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.top-left{
+    display:flex;
+    gap:30px;
+}
+
+.top-left i{
+    color:#ffd54f;
+    margin-right:8px;
+}
+
+.top-right{
+    display:flex;
+    gap:25px;
+}
+
+.top-right a{
+    color:white;
+}
+
+.top-right a:hover{
+    color:#ffd54f;
+}
+.top-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:25px;
+
+}
+
+.top-right a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    color:#fff;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+.top-right a i{
+
+    color:#ffd43b;
+
+    font-size:14px;
+
+}
+
+.top-right a:hover{
+
+    color:#ffd43b;
+
+}
+/* ==========================
+   HEADER
+========================== */
+
+header{
+    position:absolute;
+    top:42px;
+    left:0;
+    width:100%;
+    z-index:1000;
+}
+
+nav{
+
+    width:92%;
+    max-width:1450px;
+
+    margin:20px auto;
+
+    height:90px;
+
+    background:rgba(255,255,255,.95);
+
+    border-radius:24px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 35px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+
+}
+/*================ LOGO ================*/
+.logo{
+    width:240px;
+    height:75px;
+
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    overflow:hidden;
+    flex-shrink:0;
+}
+
+.logo img{
+    width:240px;
+    height:auto;
+
+    object-fit:contain;
+    display:block;
+}
+/*================ MENU ================*/
+
+nav ul{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:28px;
+
+}
+
+nav ul li{
+
+    position:relative;
+
+}
+
+nav ul li a{
+
+    color:#003d73;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+nav ul li a:hover{
+
+    color:#ff9800;
+
+}
+
+nav ul li a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:0;
+
+    height:3px;
+
+    background:#ff9800;
+
+    transition:.3s;
+
+}
+
+nav ul li:hover a::after{
+
+    width:100%;
+
+}
+
+/*================ LOGIN BUTTON ================*/
+
+.login-btn{
+
+    width:52px;
+
+    height:52px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#0d6efd;
+
+    color:white;
+
+    font-size:20px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+.login-btn:hover{
+
+    background:#ff9800;
+
+    transform:rotate(360deg);
+
+}
+
+/* HERO */
+.hero{
+    height:760px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-slide{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:opacity 1s ease;
+    z-index:1;
+}
+
+.hero-slide.active{
+    opacity:1;
+}
+
+.hero-slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.38);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:5;
+}
+
+.hero-content{
+    text-align:center;
+    color:white;
+    margin-top:80px;
+}
+
+.hero-content h1{
+    font-size:62px;
+    margin-bottom:22px;
+    text-shadow:0 5px 15px rgba(0,0,0,.45);
+}
+
+.hero-content p{
+    font-size:23px;
+    margin-bottom:30px;
+}
+
+.hero-btn{
+    display:inline-block;
+    padding:16px 38px;
+    background:#ff9800;
+    color:white;
+    border-radius:50px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.hero-btn:hover{
+    background:#0d6efd;
+}
+
+/* SEARCH TOUR */
+.search-tour{
+    margin:45px auto 0;
+    width:900px;
+    max-width:95%;
+    background:white;
+    border-radius:70px;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.search-item{
+    flex:1;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:22px 25px;
+    border-right:1px solid #ddd;
+}
+
+.search-item i{
+    color:#0d6efd;
+    font-size:20px;
+}
+
+.search-item select,
+.search-item input{
+    width:100%;
+    border:none;
+    outline:none;
+    font-size:16px;
+}
+
+.search-tour button{
+    width:210px;
+    height:72px;
+    border:none;
+    background:#ff9800;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.search-tour button:hover{
+    background:#003d73;
+}
+
+/* ==========================
+   DỊCH VỤ
+========================== */
+
+.service{
+    margin-top:0;
+    padding:45px 0 80px;
+    position:relative;
+    z-index:10;
+}
+.service .container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.service-box{
+    background:white;
+    border-radius:22px;
+    padding:35px 28px;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+    transition:.35s;
+    position:relative;
+    overflow:hidden;
+}
+
+.service-box::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:6px;
+    background:#0d6efd;
+}
+
+.service-box:hover{
+    transform:translateY(-10px);
+    box-shadow:0 22px 45px rgba(0,0,0,.18);
+}
+
+.service-box i{
+    width:68px;
+    height:68px;
+    border-radius:18px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:34px;
+    margin-bottom:22px;
+    background:#eef7ff;
+}
+
+.service-box h3{
+    font-size:22px;
+    margin-bottom:12px;
+    color:#003d73;
+}
+
+.service-box p{
+    line-height:1.6;
+    color:#555;
+}
+
+.hotel::before{background:#e83e8c;}
+.car::before{background:#0077cc;}
+.visa::before{background:#ff8800;}
+.plane::before{background:#00a896;}
+
+.hotel i{
+    color:#e83e8c;
+    background:#fff1f8;
+}
+
+.car i{
+    color:#0077cc;
+    background:#eef7ff;
+}
+
+.visa i{
+    color:#ff8800;
+    background:#fff4e8;
+}
+
+.plane i{
+    color:#00a896;
+    background:#eafffb;
+}
+
+/* TITLE */
+.title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.title h2{
+    font-size:36px;
+    color:#003d73;
+}
+
+.title p{
+    margin-top:10px;
+    color:#666;
+}
+
+/* ==========================
+   TOUR NỔI BẬT
+========================== */
+
+.tour{
+    padding:90px 0;
+    background:#f4f8fc;
+}
+
+.tour-list{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:28px;
+}
+
+.tour-card{
+    background:white;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 12px 30px rgba(0,0,0,.12);
+    transition:.35s;
+    position:relative;
+}
+
+.tour-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 45px rgba(0,0,0,.18);
+}
+
+.tour-card img{
+    height:240px;
+    object-fit:cover;
+    transition:.4s;
+}
+
+.tour-card:hover img{
+    transform:scale(1.08);
+}
+
+.tour-content{
+    padding:24px;
+}
+
+.tour-content h3{
+    font-size:22px;
+    color:#003d73;
+    margin-bottom:10px;
+}
+
+.tour-content p{
+    color:#666;
+    margin-bottom:12px;
+}
+
+.tour-content span{
+    display:block;
+    color:#e63946;
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:18px;
+}
+
+.tour-content a{
+    display:inline-block;
+    padding:11px 20px;
+    background:linear-gradient(135deg,#0d6efd,#00a2ff);
+    color:white;
+    border-radius:30px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.tour-content a:hover{
+    background:linear-gradient(135deg,#ff9800,#ff5f00);
+}
+.tour-price{
+    margin:14px 0 16px;
+}
+
+.tour-price del{
+    display:block;
+    color:#999;
+    font-size:15px;
+    text-decoration:line-through;
+    margin-bottom:5px;
+}
+
+.tour-price span{
+    display:block;
+    color:#e63946;
+    font-size:22px;
+    font-weight:700;
+}
+/* ==========================
+   COMBO & VOUCHER
+========================== */
+
+.combo{
+    padding:90px 0;
+    background:#f7fbff;
+}
+
+.combo-list{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.combo-card{
+    position:relative;
+    background:#fff;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+    transition:.35s;
+}
+
+.combo-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 22px 45px rgba(0,0,0,.18);
+}
+
+.combo-card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    transition:.4s;
+}
+
+.combo-card:hover img{
+    transform:scale(1.08);
+}
+
+.discount{
+    position:absolute;
+    top:18px;
+    left:18px;
+    background:#ff3b30;
+    color:white;
+    padding:8px 14px;
+    border-radius:30px;
+    font-weight:bold;
+    z-index:10;
+}
+
+.combo-content{
+    padding:25px;
+}
+
+.combo-content h3{
+    color:#003d73;
+    margin-bottom:10px;
+    font-size:24px;
+}
+
+.combo-content p{
+    color:#666;
+    margin-bottom:15px;
+}
+
+.combo-price del{
+    display:block;
+    color:#999;
+    margin-bottom:6px;
+}
+
+.combo-price span{
+    color:#e53935;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.combo-content a{
+    display:inline-block;
+    margin-top:20px;
+    padding:10px 24px;
+    background:#0d6efd;
+    color:#fff;
+    border-radius:30px;
+    transition:.3s;
+}
+
+.combo-content a:hover{
+    background:#ff9800;
+}
+/* ==========================
+   TOUR TRONG NƯỚC - NƯỚC NGOÀI
+========================== */
+
+.domestic,
+.international{
+    padding:90px 0;
+}
+
+.international{
+    background:#f7fbff;
+}
+
+/* Danh sách địa điểm */
+
+.destination-list{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:28px;
+}
+
+/* Thẻ địa điểm */
+
+.destination-card{
+    position:relative;
+    height:330px;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 15px 35px rgba(0,0,0,.16);
+    cursor:pointer;
+}
+
+/* Ảnh địa điểm */
+
+.destination-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.45s;
+}
+
+/* Lớp phủ chữ */
+
+.destination-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,.15));
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    align-items:flex-start;
+    padding:28px;
+}
+
+/* Tên địa điểm */
+
+.destination-overlay h3{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+/* Số lượng tour */
+
+.destination-overlay p{
+    font-size:17px;
+    margin-bottom:18px;
+}
+
+/* Nút khám phá */
+
+.destination-overlay a{
+    display:inline-block;
+    padding:10px 22px;
+    background:#ff9800;
+    color:white;
+    border-radius:30px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+/* Hiệu ứng rê chuột */
+
+.destination-card:hover img{
+    transform:scale(1.1);
+}
+
+.destination-card:hover .destination-overlay a{
+    background:#0d6efd;
+}
+/* ==========================
+   TIN TỨC
+========================== */
+
+.news{
+    padding:90px 0;
+    background:#fff;
+}
+
+.news-list{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.news-card{
+    background:#fff;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+    transition:.35s;
+}
+
+.news-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 45px rgba(0,0,0,.18);
+}
+
+.news-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    transition:.4s;
+}
+
+.news-card:hover img{
+    transform:scale(1.08);
+}
+
+.news-content{
+    padding:24px;
+}
+
+.news-date{
+    display:block;
+    color:#888;
+    font-size:14px;
+    margin-bottom:12px;
+}
+
+.news-content h3{
+    color:#003d73;
+    font-size:22px;
+    margin-bottom:14px;
+}
+
+.news-content p{
+    color:#666;
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+.news-content a{
+    display:inline-block;
+    padding:10px 22px;
+    background:#0d6efd;
+    color:#fff;
+    border-radius:30px;
+    transition:.3s;
+    font-weight:600;
+}
+
+.news-content a:hover{
+    background:#ff9800;
+}
+/* ==========================
+   FOOTER
+========================== */
+
+.footer{
+    background:#012b52;
+    color:white;
+    margin-top:80px;
+    padding-top:65px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1.2fr;
+    gap:45px;
+    padding-bottom:55px;
+}
+
+.footer-logo{
+    width:210px;
+    max-width:100%;
+    background:white;
+    border-radius:14px;
+    padding:10px;
+    margin-bottom:22px;
+}
+
+.footer-item h3{
+    margin-bottom:22px;
+    color:#ffb703;
+    font-size:22px;
+}
+
+.footer-item p{
+    line-height:1.8;
+    color:#d9e7f4;
+}
+
+.footer-item ul li{
+    margin-bottom:13px;
+}
+
+.footer-item ul li a{
+    color:#d9e7f4;
+    transition:.3s;
+}
+
+.footer-item ul li a:hover{
+    color:#ffb703;
+    padding-left:6px;
+}
+
+.footer-item i{
+    margin-right:8px;
+    color:#ffb703;
+}
+
+.social{
+    display:flex;
+    gap:15px;
+    margin-top:22px;
+}
+
+.social a{
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:rgba(255,255,255,.12);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:18px;
+    transition:.3s;
+}
+
+.social a:hover{
+    background:#ff9800;
+    transform:translateY(-5px);
+}
+
+.copyright{
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,.15);
+    padding:22px;
+    color:#d9e7f4;
+    font-size:15px;
+}
+.footer-item h4{
+    margin:18px 0 10px;
+    color:#fff;
+    font-size:17px;
+}
+
+.footer-item h3{
+    color:#ffb703;
+}
+/* FLOATING CONTACT */
+.floating{
+    position:fixed;
+    right:15px;
+    bottom:90px;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    z-index:999;
+}
+.contact-btn{
+    width:170px;
+    height:56px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:0 18px;
+    border-radius:50px;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    box-shadow:0 10px 25px rgba(0,0,0,.18);
+    transition:.3s;
+}
+
+.contact-btn:hover{
+    transform:translateX(-8px);
+}
+
+.contact-btn i{
+    width:40px;
+    height:40px;
+    min-width:40px;
+    border-radius:50%;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:20px;
+    flex-shrink:0;
+}
+
+.hotline{
+    background:#ff4d4f;
+}
+
+.hotline i{
+    color:#ff4d4f;
+}
+
+.messenger{
+    background:#0084ff;
+}
+
+.messenger i{
+    color:#0084ff;
+    font-size:22px;
+}
+
+.zalo{
+    background:#00b4ff;
+}
+
+.zalo img{
+    width:40px;
+    height:40px;
+    min-width:40px;
+    background:white;
+    border-radius:50%;
+    padding:5px;
+    object-fit:contain;
+    display:block;
+    flex-shrink:0;
+}
+
+/* BACK TO TOP */
+.top{
+
+    position:fixed;
+
+    right:28px;
+
+    bottom:10px;
+
+    width:64px;
+
+    height:64px;
+
+    border-radius:50%;
+
+    background:#003d73;
+
+    color:#fff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:24px;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:translateY(20px);
+
+    transition:.35s;
+
+    z-index:999;
+
+}
+.top.show{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translateY(0);
+
+}
+.top:hover{
+    background:#ff9800;
+    transform:translateY(-5px);
+}
+
+/* PAGE DEMO */
+.page-hero{
+    min-height:100vh;
+    background:linear-gradient(135deg,#003d73,#00a2ff);
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+}
+
+.page-hero h1{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+.page-hero p{
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.page-hero a{
+    color:white;
+    background:#ff9800;
+    padding:14px 28px;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+    nav ul{
+        display:none;
+    }
+
+    .service .container,
+    .tour-list,
+    .destination-list{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:700px){
+    .topbar{
+        display:none;
+    }
+
+    header{
+        top:0;
+    }
+
+    nav{
+        height:70px;
+        padding:0 20px;
+    }
+
+    .logo{
+        width:130px;
+    }
+
+    .hero-content h1{
+        font-size:34px;
+    }
+
+    .hero-content p{
+        font-size:18px;
+    }
+
+    .search-tour{
+        flex-direction:column;
+        border-radius:20px;
+    }
+
+    .search-item,
+    .search-tour button{
+        width:100%;
+        height:58px;
+        border-right:none;
+        border-bottom:1px solid #ddd;
+    }
+
+    .service .container,
+    .tour-list,
+    .destination-list,
+    .news-list,
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .floating{
+        display:none;
+    }
+
+    .footer-grid{
+        text-align:center;
+    }
+
+    .social{
+        justify-content:center;
+    }
+}
+/* ==========================
+   ĐÁNH GIÁ KHÁCH HÀNG
+========================== */
+
+.testimonial{
+
+    padding:90px 0;
+
+    background:#f8fbff;
+
+}
+
+.testimonial-list{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+}
+
+.testimonial-card{
+
+    background:white;
+
+    border-radius:24px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+
+    transition:.35s;
+
+}
+
+.testimonial-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 22px 45px rgba(0,0,0,.18);
+
+}
+
+.testimonial-card img{
+
+    width:95px;
+
+    height:95px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    margin-bottom:18px;
+
+    border:5px solid #0d6efd;
+
+}
+
+.testimonial-card h3{
+
+    color:#003d73;
+
+    margin-bottom:6px;
+
+}
+
+.testimonial-card span{
+
+    color:#777;
+
+    font-size:15px;
+
+}
+
+.stars{
+
+    margin:16px 0;
+
+    font-size:20px;
+
+}
+
+.testimonial-card p{
+
+    color:#555;
+
+    line-height:1.7;
+
+}
+/* ==========================
+   LÝ DO CHỌN VIETBLUETOUR
+========================== */
+
+.why{
+    padding:90px 0;
+    background:#f7fbff;
+}
+
+.why-list{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+}
+
+.why-card{
+    background:#fff;
+    border-radius:22px;
+    padding:35px 25px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+    transition:.35s;
+}
+
+.why-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 22px 45px rgba(0,0,0,.18);
+}
+
+.why-card i{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:#eef6ff;
+    color:#0d6efd;
+    font-size:34px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:0 auto 20px;
+}
+
+.why-card h3{
+    color:#003d73;
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+.why-card p{
+    color:#666;
+    line-height:1.7;
+}
+/* ==========================
+   THỐNG KÊ
+========================== */
+
+.counter{
+    padding:80px 0;
+    background:#f4f8fc;
+}
+
+.counter-box{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:28px;
+}
+
+.counter-item{
+    background:white;
+    border-radius:22px;
+    text-align:center;
+    padding:35px 20px;
+    box-shadow:0 12px 30px rgba(0,0,0,.1);
+    transition:.35s;
+}
+
+.counter-item:hover{
+    transform:translateY(-8px);
+    box-shadow:0 18px 40px rgba(0,0,0,.15);
+}
+
+.counter-item i{
+    font-size:42px;
+    color:#ff9800;
+    margin-bottom:18px;
+}
+
+.counter-item h2{
+    font-size:36px;
+    color:#003d73;
+    margin-bottom:8px;
+}
+
+.counter-item p{
+    font-size:17px;
+    color:#555;
+}
+/* SLIDER DOTS */
+.dots{
+    position:absolute;
+    bottom:35px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:12px;
+    z-index:20;
+}
+
+.dot{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:white;
+    opacity:.5;
+    cursor:pointer;
+}
+
+.dot.active{
+    opacity:1;
+    background:#ff9800;
+}
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:1200px){
+    nav ul{
+        gap:18px;
+    }
+
+    nav ul li a{
+        font-size:15px;
+    }
+
+    .tour-list,
+    .destination-list,
+    .why-list{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:768px){
+    .topbar{
+        display:none;
+    }
+
+    header{
+        top:0;
+    }
+
+    nav{
+        width:94%;
+        height:auto;
+        padding:15px 20px;
+    }
+
+    nav ul{
+        display:none;
+    }
+
+    .logo{
+        width:160px;
+    }
+
+    .hero-content h1{
+        font-size:34px;
+    }
+
+    .hero-content p{
+        font-size:17px;
+    }
+
+    .search-tour{
+        width:92%;
+        flex-direction:column;
+        border-radius:25px;
+    }
+
+    .search-item,
+    .search-tour button{
+        width:100%;
+        height:60px;
+        border-right:none;
+        border-bottom:1px solid #ddd;
+    }
+
+    .service .container,
+    .tour-list,
+    .destination-list,
+    .news-list,
+    .testimonial-list,
+    .why-list,
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .floating{
+        display:none;
+    }
+}
+/* ==========================
+   LOADING
+========================== */
+
+#loading{
+    position:fixed;
+    inset:0;
+    background:#003d73;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+    transition:.5s;
+}
+
+.loading-box{
+    text-align:center;
+    color:white;
+}
+
+.loading-box h2{
+    font-size:34px;
+    margin-bottom:25px;
+    letter-spacing:2px;
+}
+
+.loader{
+    width:55px;
+    height:55px;
+    border:5px solid rgba(255,255,255,.3);
+    border-top-color:#ffb703;
+    border-radius:50%;
+    margin:0 auto 18px;
+    animation:spin 1s linear infinite;
+}
+
+.loading-box p{
+    font-size:16px;
+    color:#d9e7f4;
+}
+
+#loading.hide{
+    opacity:0;
+    visibility:hidden;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+/* ==========================
+   POPUP ĐẶT TOUR
+========================== */
+
+.booking-modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.55);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:99999;
+
+}
+
+.booking-modal.show{
+
+    display:flex;
+
+}
+
+.booking-box{
+
+    width:430px;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:35px;
+
+    position:relative;
+
+    animation:popup .35s;
+
+}
+
+@keyframes popup{
+
+    from{
+
+        transform:scale(.8);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+.booking-box h2{
+
+    color:#003d73;
+
+    text-align:center;
+
+    margin-bottom:25px;
+
+}
+
+.booking-box input{
+
+    width:100%;
+
+    height:50px;
+
+    margin-bottom:18px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+    padding:0 15px;
+
+    font-size:15px;
+
+}
+
+.booking-box button{
+
+    width:100%;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#0d6efd;
+
+    color:white;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.booking-box button:hover{
+
+    background:#ff9800;
+
+}
+
+.close-booking{
+
+    position:absolute;
+
+    top:15px;
+
+    right:20px;
+
+    font-size:28px;
+
+    cursor:pointer;
+
+}
+.contact-form{
+
+    width:700px;
+
+    margin:80px auto;
+
+}
+
+.contact-form h2{
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+    color:#003d73;
+
+}
+
+.contact-form input,
+.contact-form textarea{
+
+    width:100%;
+
+    margin-bottom:20px;
+
+    padding:15px;
+
+    border:1px solid #ddd;
+
+    border-radius:10px;
+
+    font-size:16px;
+
+}
+
+.contact-form textarea{
+
+    height:170px;
+
+    resize:none;
+
+}
+
+.contact-form button{
+
+    width:100%;
+
+    height:55px;
+
+    border:none;
+
+    background:#0d6efd;
+
+    color:white;
+
+    font-size:18px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+}
+
+.contact-form button:hover{
+
+    background:#ff9800;
+
+}
+
+/* ==========================
+   ACCOUNT DROPDOWN
+========================== */
+
+.account-menu{
+    position:relative;
+    display:flex;
+    align-items:center;
+    flex-shrink:0;
+}
+
+.account-dropdown{
+    position:absolute;
+    top:66px;
+    right:0;
+    width:235px;
+    background:white;
+    border-radius:18px;
+    box-shadow:0 18px 45px rgba(0,0,0,.18);
+    padding:12px;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(12px);
+    transition:.25s;
+    z-index:3000;
+}
+
+.account-dropdown.show{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+
+.account-dropdown::before{
+    content:"";
+    position:absolute;
+    top:-8px;
+    right:18px;
+    width:16px;
+    height:16px;
+    background:white;
+    transform:rotate(45deg);
+}
+
+.account-title{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 12px;
+    color:#003d73;
+    font-weight:700;
+    border-bottom:1px solid #eef2f7;
+    margin-bottom:8px;
+}
+
+.account-title i{
+    color:#0d6efd;
+    font-size:20px;
+}
+
+.account-dropdown a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px;
+    border-radius:12px;
+    color:#003d73;
+    font-weight:600;
+    transition:.25s;
+}
+
+.account-dropdown a i{
+    width:20px;
+    color:#0d6efd;
+}
+
+.account-dropdown a:hover{
+    background:#eef6ff;
+    color:#ff9800;
+    padding-left:16px;
+}
+
+.account-dropdown a:hover i{
+    color:#ff9800;
+}
+
+.account-divider{
+    height:1px;
+    background:#eef2f7;
+    margin:8px 0;
+}
+
+@media(max-width:768px){
+    .account-dropdown{
+        right:-10px;
+        top:58px;
+    }
+}
+
