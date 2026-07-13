@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ khách hàng - VietBlueTour</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/typography.css">
+</head>
+<body>
+<%- include("../partials/client-header") %>
+
+<section class="auth-banner">
+    <div class="auth-banner-content">
+        <span>VietBlueTour</span>
+        <h1>Hồ sơ khách hàng</h1>
+        <p>Quản lý thông tin cá nhân dùng cho các yêu cầu đặt tour.</p>
+    </div>
+</section>
+
+<section class="auth-page">
+    <div class="auth-card auth-card-wide profile-card">
+        <div class="profile-head">
+            <div class="profile-avatar">
+                <% if (customer.avatar) { %>
+                    <img src="<%= customer.avatar %>" alt="<%= customer.fullName %>">
+                <% } else { %>
+                    <i class="fa-solid fa-user"></i>
+                <% } %>
+            </div>
+
+            <div>
+                <h2><%= customer.fullName %></h2>
+                <p><i class="fa-solid fa-envelope"></i> <%= customer.email %></p>
+                <span>
+                    <i class="fa-regular fa-calendar-days"></i>
+                    Ngày tạo tài khoản:
+                    <%= customer.createdAt ? customer.createdAt.toLocaleDateString("vi-VN") : "Đang cập nhật" %>
+                </span>
+            </div>
+        </div>
+
+        <% if (error) { %>
+            <p class="auth-error"><%= error %></p>
+        <% } %>
+
+        <% if (success) { %>
+            <p class="auth-success"><%= success %></p>
+        <% } %>
+
+        <form method="POST" action="/profile" enctype="multipart/form-data" class="profile-form">
+            <div class="auth-row">
+                <div class="auth-group">
+                    <label>Họ và tên</label>
+                    <input type="text" name="fullName" value="<%= customer.fullName || '' %>" required minlength="2">
+                </div>
+
+                <div class="auth-group">
+                    <label>Số điện thoại</label>
+                    <input type="tel" name="phone" value="<%= customer.phone || '' %>" placeholder="Nhập số điện thoại">
+                </div>
+            </div>
+
+            <div class="auth-row">
+                <div class="auth-group">
+                    <label>Email</label>
+                    <input type="email" value="<%= customer.email %>" readonly class="readonly-input">
+                </div>
+
+                <div class="auth-group">
+                    <label>Ảnh đại diện</label>
+                    <input type="file" name="avatar" accept="image/*">
+                </div>
+            </div>
+
+            <button type="submit" class="auth-submit">
+                <i class="fa-solid fa-floppy-disk"></i> Cập nhật hồ sơ
+            </button>
+        </form>
+    </div>
+</section>
+
+<%- include("../partials/client-footer") %>
+<script src="/js/main.js"></script>
+</body>
+</html>

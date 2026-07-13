@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %> | VietBlueTour Admin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/admin-tour-extra.css">
+    <link rel="stylesheet" href="/css/admin-tour-form.css">
+    <link rel="stylesheet" href="/css/admin-tour-edit-extra.css">
+    <link rel="stylesheet" href="/css/typography.css">
+</head>
+
+<body>
+
+<%
+    const d1 = tour.departures && tour.departures[0] ? tour.departures[0] : {};
+    const d2 = tour.departures && tour.departures[1] ? tour.departures[1] : {};
+
+    const i1 = tour.itinerary && tour.itinerary[0] ? tour.itinerary[0] : {};
+    const i2 = tour.itinerary && tour.itinerary[1] ? tour.itinerary[1] : {};
+    const i3 = tour.itinerary && tour.itinerary[2] ? tour.itinerary[2] : {};
+
+    const highlightsText = tour.highlights && tour.highlights.length ? tour.highlights.join("\n") : "";
+%>
+
+<div class="admin-layout">
+
+    <%- include("../partials/admin-sidebar", { activePage: "tours" }) %>
+
+    <main class="admin-main">
+
+        <%- include("../partials/admin-header", { pageTitle, pageSubtitle }) %>
+
+        <form method="POST" action="<%= action %>" class="content-card admin-form" enctype="multipart/form-data">
+
+            <div class="card-title-row">
+                <div>
+                    <h3>Thông tin tour</h3>
+                    <p><%= mode === "edit" ? "Sửa thông tin tour đang có" : "Nhập thông tin tour mới để hiển thị trên website" %></p>
+                </div>
+
+                <a href="/admin/tours" class="btn btn-outline-primary">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Quay lại
+                </a>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-8">
+
+                    <div class="form-section">
+                        <h4>Thông tin cơ bản</h4>
+
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label">Tên tour *</label>
+                                <input type="text" name="name" class="form-control" required value="<%= tour.name || '' %>" placeholder="VD: Đà Nẵng - Hội An 4 ngày 3 đêm">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Mã tour</label>
+                                <input type="text" name="code" class="form-control" value="<%= tour.code || '' %>" placeholder="VD: VBT-DN01">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Slug</label>
+                                <input type="text" name="slug" class="form-control" value="<%= tour.slug || '' %>" placeholder="Bỏ trống để tự tạo">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Loại tour *</label>
+                                <select name="category" class="form-select" required>
+                                    <option value="domestic" <%= tour.category === "domestic" ? "selected" : "" %>>Tour trong nước</option>
+                                    <option value="foreign" <%= tour.category === "foreign" ? "selected" : "" %>>Tour nước ngoài</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Khởi hành</label>
+                                <input type="text" name="start" class="form-control" value="<%= tour.start || '' %>" placeholder="VD: Hà Nội">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Thời gian</label>
+                                <input type="text" name="duration" class="form-control" value="<%= tour.duration || '' %>" placeholder="VD: 4 ngày 3 đêm">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Phương tiện</label>
+                                <input type="text" name="vehicle" class="form-control" value="<%= tour.vehicle || '' %>" placeholder="VD: Máy bay / Ô tô">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Giá và trạng thái</h4>
+
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Giá tour *</label>
+                                <input type="text" name="price" id="price" class="form-control" required value="<%= tour.price || '' %>" placeholder="Tự tính từ giá cũ và giảm giá">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Giá cũ</label>
+                                <input type="text" name="oldPrice" id="oldPrice" class="form-control" value="<%= tour.oldPrice || '' %>" placeholder="VD: 7.990.000 VNĐ">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Giảm giá (%)</label>
+                                <input type="number" name="discount" id="discount" class="form-control" value="<%= tour.discount || 0 %>" min="0" max="100">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Rating</label>
+                                <input type="text" name="rating" class="form-control" value="<%= tour.rating || '' %>" placeholder="VD: 5.0">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Số chỗ</label>
+                                <input type="text" name="slot" class="form-control" value="<%= tour.slot || '' %>" placeholder="VD: Còn 12 chỗ">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Badge</label>
+                                <input type="text" name="badge" class="form-control" value="<%= tour.badge || '' %>" placeholder="VD: HOT">
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" name="isActive" id="isActive" <%= tour.isActive === false ? "" : "checked" %>>
+                                    <label class="form-check-label" for="isActive">
+                                        Hiển thị tour trên website
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Mô tả và điểm nổi bật</h4>
+
+                        <div class="mb-3">
+                            <label class="form-label">Mô tả tour</label>
+                            <textarea name="description" class="form-control" rows="5" placeholder="Nhập mô tả tổng quan về tour..."><%= tour.description || '' %></textarea>
+                        </div>
+
+                        <div>
+                            <label class="form-label">Điểm nổi bật</label>
+                            <textarea name="highlights" class="form-control" rows="5" placeholder="Mỗi dòng là một điểm nổi bật"><%= highlightsText %></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Lịch trình ngắn</h4>
+
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Ngày 1 - Tiêu đề</label>
+                                <input type="text" name="day1Title" class="form-control" value="<%= i1.title || '' %>">
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label">Ngày 1 - Nội dung</label>
+                                <input type="text" name="day1Content" class="form-control" value="<%= i1.content || '' %>">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Ngày 2 - Tiêu đề</label>
+                                <input type="text" name="day2Title" class="form-control" value="<%= i2.title || '' %>">
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label">Ngày 2 - Nội dung</label>
+                                <input type="text" name="day2Content" class="form-control" value="<%= i2.content || '' %>">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label">Ngày 3 - Tiêu đề</label>
+                                <input type="text" name="day3Title" class="form-control" value="<%= i3.title || '' %>">
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label">Ngày 3 - Nội dung</label>
+                                <input type="text" name="day3Content" class="form-control" value="<%= i3.content || '' %>">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-lg-4">
+
+                    <div class="form-section">
+                        <h4>Hình ảnh</h4>
+
+                        <% if (mode === "edit" && tour.images && tour.images.length > 0) { %>
+                            <label class="form-label">Ảnh hiện tại</label>
+
+                            <div class="current-images" id="currentImages">
+                                <% tour.images.forEach(img => { %>
+                                    <div class="current-image-item">
+                                        <img src="<%= img %>" alt="Ảnh tour">
+                                        <button type="button" class="remove-current-image" title="Xóa ảnh này">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                        <input type="hidden" name="remainingImages" value="<%= img %>">
+                                    </div>
+                                <% }) %>
+                            </div>
+
+                            <small class="text-muted d-block mb-3">
+                                Nếu không chọn ảnh mới, hệ thống sẽ giữ nguyên ảnh hiện tại.
+                            </small>
+                        <% } %>
+
+                        <label class="form-label">
+                            <%= mode === "edit" ? "Chọn ảnh mới nếu muốn thay" : "Chọn ảnh tour" %>
+                        </label>
+
+                        <input 
+                            type="file" 
+                            name="images" 
+                            id="tourImages"
+                            class="form-control" 
+                            accept="image/*" 
+                            multiple
+                        >
+
+                        <div id="imagePreview" class="image-preview"></div>
+
+                        <small class="text-muted">
+                            Có thể chọn nhiều ảnh. Ảnh đầu tiên sẽ là ảnh đại diện.
+                        </small>
+
+                        <div class="preview-note">
+                            <i class="fa-solid fa-circle-info"></i>
+                            Ảnh được lưu vào thư mục <strong>public/images/tours</strong>.
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Lịch khởi hành</h4>
+
+                        <div class="mb-3">
+                            <label class="form-label">Ngày khởi hành 1</label>
+                            <input type="text" name="departureDate1" class="form-control" value="<%= d1.date || '' %>" placeholder="VD: 20/07/2026">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Mã tour 1</label>
+                            <input type="text" name="departureCode1" class="form-control" value="<%= d1.code || '' %>">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Giá 1</label>
+                            <input type="text" name="departurePrice1" class="form-control" value="<%= d1.price || '' %>">
+                        </div>
+
+                        <hr>
+
+                        <div class="mb-3">
+                            <label class="form-label">Ngày khởi hành 2</label>
+                            <input type="text" name="departureDate2" class="form-control" value="<%= d2.date || '' %>">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Mã tour 2</label>
+                            <input type="text" name="departureCode2" class="form-control" value="<%= d2.code || '' %>">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Giá 2</label>
+                            <input type="text" name="departurePrice2" class="form-control" value="<%= d2.price || '' %>">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <a href="/admin/tours" class="btn btn-light border">Hủy</a>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <%= mode === "edit" ? "Cập nhật tour" : "Lưu tour" %>
+                </button>
+            </div>
+
+        </form>
+
+    </main>
+
+</div>
+
+<%- include("../partials/admin-footer") %>
+
+<script>
+    const oldPriceInput = document.getElementById("oldPrice");
+    const discountInput = document.getElementById("discount");
+    const priceInput = document.getElementById("price");
+
+    function getNumber(value) {
+        return Number(String(value || "").replace(/\D/g, ""));
+    }
+
+    function formatMoney(value) {
+        return value.toLocaleString("vi-VN") + " VNĐ";
+    }
+
+    function calculatePrice() {
+        const oldPrice = getNumber(oldPriceInput.value);
+        const discount = Number(discountInput.value);
+
+        if (oldPrice <= 0) {
+            priceInput.value = "";
+            return;
+        }
+
+        const percent = isNaN(discount) || discount < 0 ? 0 : discount;
+        const finalPrice = oldPrice - (oldPrice * percent / 100);
+
+        priceInput.value = formatMoney(Math.round(finalPrice));
+    }
+
+    oldPriceInput.addEventListener("input", calculatePrice);
+    discountInput.addEventListener("input", calculatePrice);
+</script>
+<script>
+    const tourImagesInput = document.getElementById("tourImages");
+    const imagePreview = document.getElementById("imagePreview");
+
+    if (tourImagesInput && imagePreview) {
+        tourImagesInput.addEventListener("change", function () {
+            imagePreview.innerHTML = "";
+
+            Array.from(this.files).forEach(file => {
+                const reader = new FileReader();
+
+                reader.onload = function (event) {
+                    const item = document.createElement("div");
+                    item.className = "preview-image-item";
+
+                    const img = document.createElement("img");
+                    img.src = event.target.result;
+
+                    item.appendChild(img);
+                    imagePreview.appendChild(item);
+                };
+
+                reader.readAsDataURL(file);
+            });
+        });
+    }
+
+    document.querySelectorAll(".remove-current-image").forEach(button => {
+        button.addEventListener("click", function () {
+            const item = this.closest(".current-image-item");
+
+            if (confirm("Xóa ảnh này khỏi tour?")) {
+                item.remove();
+            }
+        });
+    });
+</script>
+</body>
+</html>

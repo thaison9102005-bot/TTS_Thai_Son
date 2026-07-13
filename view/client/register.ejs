@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký - VietBlueTour</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/typography.css">
+</head>
+<body>
+<%- include("../partials/client-header") %>
+
+<section class="auth-banner">
+    <div class="auth-banner-content">
+        <span>VietBlueTour</span>
+        <h1>Đăng ký</h1>
+        <p>Tạo tài khoản để lưu thông tin và đặt tour nhanh hơn.</p>
+    </div>
+</section>
+
+<section class="auth-page">
+    <div class="auth-card auth-card-wide">
+        <div class="auth-title">
+            <span><i class="fa-solid fa-user-plus"></i></span>
+            <div>
+                <h2>Đăng ký khách hàng</h2>
+                <p>Thông tin này sẽ được tự điền khi bạn đặt tour.</p>
+            </div>
+        </div>
+
+        <% if (error) { %>
+            <p class="auth-error"><%= error %></p>
+        <% } %>
+
+        <form method="POST" action="/register">
+            <div class="auth-row">
+                <div class="auth-group">
+                    <label>Họ và tên</label>
+                    <input type="text" name="fullName" value="<%= values.fullName || '' %>" required placeholder="Nhập họ tên">
+                </div>
+
+                <div class="auth-group">
+                    <label>Số điện thoại</label>
+                    <input type="tel" name="phone" value="<%= values.phone || '' %>" placeholder="Nhập số điện thoại">
+                </div>
+            </div>
+
+            <div class="auth-row">
+                <div class="auth-group">
+                    <label>Email</label>
+                    <input type="email" name="email" value="<%= values.email || '' %>" required placeholder="Nhập email">
+                </div>
+
+                <div class="auth-group">
+                    <label>Địa chỉ</label>
+                    <input type="text" name="address" value="<%= values.address || '' %>" placeholder="Nhập địa chỉ">
+                </div>
+            </div>
+
+            <div class="auth-row">
+                <div class="auth-group">
+                    <label>Mật khẩu</label>
+                    <input type="password" name="password" required placeholder="Tối thiểu 6 ký tự">
+                </div>
+
+                <div class="auth-group">
+                    <label>Nhập lại mật khẩu</label>
+                    <input type="password" name="confirmPassword" required placeholder="Nhập lại mật khẩu">
+                </div>
+            </div>
+
+            <button type="submit" class="auth-submit">
+                <i class="fa-solid fa-user-plus"></i> Đăng ký
+            </button>
+        </form>
+
+        <p class="auth-switch">Đã có tài khoản? <a href="/login">Đăng nhập</a></p>
+    </div>
+</section>
+
+<%- include("../partials/client-footer") %>
+<script src="/js/main.js"></script>
+</body>
+</html>

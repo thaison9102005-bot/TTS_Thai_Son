@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | VietBlueTour</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/typography.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+    <%- include("../partials/admin-sidebar", { activePage: "dashboard" }) %>
+
+    <main class="admin-main">
+        <%- include("../partials/admin-header", { pageTitle: "Dashboard", pageSubtitle: "Tổng quan hệ thống quản trị VietBlueTour" }) %>
+
+        <section class="stats-grid">
+
+            <div class="stat-card blue">
+                <div>
+                    <p>Tổng Tour</p>
+                    <h2><%= totalTours %></h2>
+                </div>
+                <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+
+            <div class="stat-card orange">
+                <div>
+                    <p>Tổng Booking</p>
+                    <h2><%= totalBookings %></h2>
+                </div>
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+
+            <div class="stat-card green">
+                <div>
+                    <p>Tổng khách hàng</p>
+                    <h2><%= totalCustomers %></h2>
+                </div>
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <div class="stat-card red">
+                <div>
+                    <p>Chờ xác nhận</p>
+                    <h2><%= pendingBookings %></h2>
+                </div>
+                <i class="fa-solid fa-clock"></i>
+            </div>
+
+        </section>
+
+        <section class="content-card">
+
+            <div class="card-title-row">
+                <div>
+                    <h3>Booking mới nhất</h3>
+                    <p>5 đơn đặt tour gần đây nhất</p>
+                </div>
+
+                <a href="/admin/bookings" class="btn btn-primary">
+                    Xem tất cả
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table admin-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Khách hàng</th>
+                            <th>Tour</th>
+                            <th>Ngày đi</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                            <th>Ngày đặt</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% if (recentBookings.length === 0) { %>
+                            <tr>
+                                <td colspan="6" class="text-center empty-text">
+                                    Chưa có booking nào
+                                </td>
+                            </tr>
+                        <% } %>
+
+                        <% recentBookings.forEach((booking) => { %>
+                            <tr>
+                                <td>
+                                    <strong><%= booking.fullName || "Chưa có tên" %></strong>
+                                    <br>
+                                    <small><%= booking.phone || "" %></small>
+                                </td>
+
+                                <td><%= booking.tourName || "Chưa có tour" %></td>
+
+                                <td><%= booking.departureDate || "" %></td>
+
+                                <td>
+                                    <strong>
+                                        <%= booking.totalPrice ? booking.totalPrice.toLocaleString("vi-VN") : 0 %> đ
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    <%
+                                        const displayStatus = booking.status === "Chờ xác nhận" ? "Mới đặt" : (booking.status || "Mới đặt");
+                                        const statusClass = typeof bookingStatusClass === "function" ? bookingStatusClass(displayStatus) : "warning";
+                                    %>
+                                    <span class="badge-status <%= statusClass %>"><%= displayStatus %></span>
+                                </td>
+
+                                <td>
+                                    <%= booking.createdAt ? booking.createdAt.toLocaleDateString("vi-VN") : "" %>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="content-card mt-4">
+
+            <div class="card-title-row">
+                <div>
+                    <h3>Tour được đặt nhiều nhất</h3>
+                    <p>Top tour theo số lượng booking đã ghi nhận</p>
+                </div>
+
+                <a href="/admin/tours" class="btn btn-outline-primary">
+                    Quản lý tour
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table admin-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Tour</th>
+                            <th>Số booking</th>
+                            <th>Doanh thu</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% if (!topBookedTours || topBookedTours.length === 0) { %>
+                            <tr>
+                                <td colspan="3" class="text-center empty-text">
+                                    Chưa có dữ liệu đặt tour
+                                </td>
+                            </tr>
+                        <% } %>
+
+                        <% (topBookedTours || []).forEach((item) => { %>
+                            <tr>
+                                <td>
+                                    <strong><%= item._id.name || item._id.slug || "Chưa có tên tour" %></strong>
+                                    <br>
+                                    <small><%= item._id.slug || "" %></small>
+                                </td>
+                                <td>
+                                    <span class="badge-status primary-soft"><%= item.count %> booking</span>
+                                </td>
+                                <td>
+                                    <strong><%= (item.revenue || 0).toLocaleString("vi-VN") %> đ</strong>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<%- include("../partials/admin-footer") %>
+
+</body>
+</html>

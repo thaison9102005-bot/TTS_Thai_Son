@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ - VietBlueTour</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/contact.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/typography.css">
+</head>
+
+<body>
+<%- include("../partials/client-header") %>
+
+<!-- BANNER LIÊN HỆ -->
+<section class="contact-banner">
+    <div class="contact-banner-overlay">
+        <h1>Liên Hệ</h1>
+        <p>VietBlueTour luôn sẵn sàng tư vấn và hỗ trợ bạn</p>
+    </div>
+</section>
+
+<!-- NỘI DUNG LIÊN HỆ -->
+<section class="contact-page">
+    <div class="container contact-wrapper">
+
+        <div class="contact-info">
+            <h2>Thông tin liên hệ</h2>
+
+            <div class="contact-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <h3>Văn phòng giao dịch</h3>
+                    <p>Số 8, Ngách 1, Ngõ 16 Phố Thái Hà, Phường Trung Liệt, Quận Đống Đa, TP Hà Nội</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                    <h3>Hotline</h3>
+                    <p>0969 691 889</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <h3>Email</h3>
+                    <p>info@vietbluetour.com</p>
+                </div>
+            </div>
+
+            <div class="contact-item">
+                <i class="fa-solid fa-clock"></i>
+                <div>
+                    <h3>Thời gian làm việc</h3>
+                    <p>08:00 - 17:30 (Thứ 2 - Thứ 6)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form-box">
+            <h2>Gửi yêu cầu tư vấn</h2>
+
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Họ và tên">
+                <input type="email" id="email" placeholder="Email">
+                <input type="tel" id="phone" placeholder="Số điện thoại">
+                <textarea id="message" placeholder="Nội dung cần tư vấn"></textarea>
+
+                <button type="submit">Gửi liên hệ</button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<!-- MAP -->
+<section class="contact-map">
+    <div class="container">
+        <iframe
+            src="https://www.google.com/maps?q=Số%208%20Ngách%201%20Ngõ%2016%20Phố%20Thái%20Hà%20Đống%20Đa%20Hà%20Nội&output=embed"
+            loading="lazy">
+        </iframe>
+    </div>
+</section>
+
+<script src="/js/main.js"></script>
+
+</body>
+</html>

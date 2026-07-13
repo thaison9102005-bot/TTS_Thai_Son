@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Booking | VietBlueTour Admin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/v24.css">
+    <link rel="stylesheet" href="/css/typography.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+    <%- include("../partials/admin-sidebar", { activePage: "bookings" }) %>
+
+    <main class="admin-main">
+        <%- include("../partials/admin-header", { pageTitle: "Quản lý Booking", pageSubtitle: "Tìm kiếm, lọc và cập nhật trạng thái đơn đặt tour" }) %>
+
+        <section class="content-card">
+            <div class="card-title-row">
+                <div>
+                    <h3>Danh sách Booking</h3>
+                    <p>Hiển thị <%= bookings.length %> / <%= pagination.totalItems %> booking phù hợp</p>
+                </div>
+
+                <a href="/admin" class="btn btn-outline-primary">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Dashboard
+                </a>
+            </div>
+
+            <form method="GET" action="/admin/bookings" class="filter-form">
+                <div class="row g-3">
+                    <div class="col-lg-6">
+                        <input
+                            type="text"
+                            name="keyword"
+                            value="<%= keyword %>"
+                            class="form-control"
+                            placeholder="Tìm theo tên khách, SĐT, email hoặc tên tour..."
+                        >
+                    </div>
+
+                    <div class="col-lg-3">
+                        <select name="status" class="form-select">
+                            <option value="">Tất cả trạng thái</option>
+                            <% bookingStatuses.forEach(function(item){ %>
+                                <option value="<%= item %>" <%= status === item ? "selected" : "" %>><%= item %></option>
+                            <% }) %>
+                        </select>
+                    </div>
+
+                    <div class="col-lg-3 d-flex gap-2">
+                        <button class="btn btn-primary w-100" type="submit">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            Tìm
+                        </button>
+
+                        <a href="/admin/bookings" class="btn btn-light border">
+                            Xóa lọc
+                        </a>
+                    </div>
+                </div>
+            </form>
+
+            <div class="table-responsive mt-4">
+                <table class="table admin-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Khách hàng</th>
+                            <th>Tour</th>
+                            <th>Ngày đi</th>
+                            <th>Số khách</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                            <th>Ngày đặt</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% if (bookings.length === 0) { %>
+                            <tr>
+                                <td colspan="9">
+                                    <div class="v24-empty">
+                                        <i class="fa-regular fa-calendar-xmark"></i>
+                                        <strong>Không có booking phù hợp</strong>
+                                        <span>Thử đổi từ khóa tìm kiếm hoặc trạng thái lọc.</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% } %>
+
+                        <% bookings.forEach((booking, index) => { %>
+                            <%
+                                const displayStatus = booking.status === "Chờ xác nhận" ? "Mới đặt" : (booking.status || "Mới đặt");
+                                const peopleCount = Number(booking.adultQty || 0) + Number(booking.childQty || 0) + Number(booking.babyQty || 0);
+                            %>
+                            <tr>
+                                <td><%= ((pagination.page - 1) * pagination.limit) + index + 1 %></td>
+
+                                <td>
+                                    <strong><%= booking.fullName || "Chưa có tên" %></strong>
+                                    <br>
+                                    <small><i class="fa-solid fa-phone"></i> <%= booking.phone || "" %></small>
+                                    <br>
+                                    <small><i class="fa-solid fa-envelope"></i> <%= booking.email || "" %></small>
+                                    <% if (booking.customerId) { %>
+                                        <br>
+                                        <a class="small-link" href="/admin/customers/<%= booking.customerId %>">
+                                            Xem khách hàng
+                                        </a>
+                                    <% } %>
+                                </td>
+
+                                <td>
+                                    <strong><%= booking.tourName || "Chưa có tour" %></strong>
+                                    <br>
+                                    <small><%= booking.tourCode || "" %></small>
+                                </td>
+
+                                <td><%= booking.departureDate || "" %></td>
+
+                                <td>
+                                    <strong><%= peopleCount %></strong>
+                                    <br>
+                                    <small>NL: <%= booking.adultQty || 0 %> | TE: <%= booking.childQty || 0 %> | EB: <%= booking.babyQty || 0 %></small>
+                                </td>
+
+                                <td>
+                                    <strong><%= Number(booking.totalPrice || 0).toLocaleString("vi-VN") %> đ</strong>
+                                </td>
+
+                                <td>
+                                    <span class="badge-status <%= bookingStatusClass(displayStatus) %>"><%= displayStatus %></span>
+                                    <form method="POST" action="/admin/bookings/<%= booking._id %>/status" class="status-change-form mt-2">
+                                        <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                                            <% bookingStatuses.forEach(function(item){ %>
+                                                <option value="<%= item %>" <%= displayStatus === item ? "selected" : "" %>><%= item %></option>
+                                            <% }) %>
+                                        </select>
+                                    </form>
+                                </td>
+
+                                <td><%= booking.createdAt ? booking.createdAt.toLocaleDateString("vi-VN") : "" %></td>
+
+                                <td>
+                                    <div class="action-group">
+                                        <button
+                                            class="btn btn-sm btn-outline-info"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#detailModal<%= booking._id %>"
+                                            title="Xem chi tiết"
+                                        >
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
+
+                                        <form method="POST" action="/admin/bookings/<%= booking._id %>/delete" class="delete-form">
+                                            <button class="btn btn-sm btn-outline-danger" title="Xóa">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                    <div class="modal fade" id="detailModal<%= booking._id %>" tabindex="-1">
+                                        <div class="modal-dialog modal-lg modal-dialog-centered">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Chi tiết Booking</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+
+                                                <div class="modal-body">
+                                                    <div class="detail-grid">
+                                                        <div><label>Khách hàng</label><p><%= booking.fullName || "" %></p></div>
+                                                        <div><label>Số điện thoại</label><p><%= booking.phone || "" %></p></div>
+                                                        <div><label>Email</label><p><%= booking.email || "" %></p></div>
+                                                        <div><label>Địa chỉ</label><p><%= booking.address || "" %></p></div>
+                                                        <div><label>Tên tour</label><p><%= booking.tourName || "" %></p></div>
+                                                        <div><label>Mã tour</label><p><%= booking.tourCode || "" %></p></div>
+                                                        <div><label>Ngày khởi hành</label><p><%= booking.departureDate || "" %></p></div>
+                                                        <div><label>Tổng tiền</label><p><%= Number(booking.totalPrice || 0).toLocaleString("vi-VN") %> đ</p></div>
+                                                        <div><label>Người lớn</label><p><%= booking.adultQty || 0 %></p></div>
+                                                        <div><label>Trẻ em</label><p><%= booking.childQty || 0 %></p></div>
+                                                        <div><label>Em bé</label><p><%= booking.babyQty || 0 %></p></div>
+                                                        <div><label>Trạng thái</label><p><%= displayStatus %></p></div>
+                                                    </div>
+
+                                                    <div class="mt-3">
+                                                        <label class="detail-label">Ghi chú</label>
+                                                        <div class="note-box"><%= booking.note || "Không có ghi chú" %></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+
+            <% if (pagination.totalPages > 1) { %>
+                <div class="v24-pagination admin-pagination">
+                    <%
+                        const pagePrefix = pagination.pageQuery ? pagination.pageQuery + "&" : "";
+                        const fromPage = Math.max(1, pagination.page - 2);
+                        const toPage = Math.min(pagination.totalPages, pagination.page + 2);
+                    %>
+                    <a class="<%= pagination.page === 1 ? 'disabled' : '' %>" href="/admin/bookings?<%= pagePrefix %>page=<%= Math.max(1, pagination.page - 1) %>">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </a>
+                    <% for (let pageNumber = fromPage; pageNumber <= toPage; pageNumber++) { %>
+                        <a class="<%= pagination.page === pageNumber ? 'active' : '' %>" href="/admin/bookings?<%= pagePrefix %>page=<%= pageNumber %>"><%= pageNumber %></a>
+                    <% } %>
+                    <a class="<%= pagination.page === pagination.totalPages ? 'disabled' : '' %>" href="/admin/bookings?<%= pagePrefix %>page=<%= Math.min(pagination.totalPages, pagination.page + 1) %>">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                </div>
+            <% } %>
+        </section>
+    </main>
+</div>
+
+<%- include("../partials/admin-footer") %>
+
+</body>
+</html>

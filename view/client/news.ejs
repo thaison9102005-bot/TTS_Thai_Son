@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin tức - VietBlueTour</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/news.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/typography.css">
+</head>
+<body>
+<%- include("../partials/client-header") %>
+
+<section class="news-page-banner">
+    <div class="news-banner-content">
+        <h1>Tin tức du lịch</h1>
+        <p>Cập nhật kinh nghiệm, điểm đến và xu hướng du lịch mới</p>
+    </div>
+</section>
+
+<section class="breadcrumb-box">
+    <div class="container">
+        <a href="/">Trang chủ</a>
+        <span>/</span>
+        <strong>Tin tức</strong>
+    </div>
+</section>
+
+<section class="news-page">
+    <div class="container">
+        <% if (!newsList || newsList.length === 0) { %>
+            <div class="news-empty">
+                <i class="fa-regular fa-newspaper"></i>
+                <h2>Chưa có tin tức</h2>
+                <p>VietBlueTour sẽ cập nhật bài viết mới trong thời gian tới.</p>
+            </div>
+        <% } else { %>
+            <div class="news-grid">
+                <% newsList.forEach(item => { %>
+                    <a href="/news/<%= item.slug %>" class="news-page-card">
+                        <img src="<%= item.image || '/images/news/news1.jpg' %>" alt="<%= item.title %>">
+                        <div>
+                            <span><i class="fa-regular fa-calendar"></i> <%= item.createdAt ? item.createdAt.toLocaleDateString("vi-VN") : "" %></span>
+                            <h3><%= item.title %></h3>
+                            <p><%= item.summary || "" %></p>
+                            <strong>Đọc thêm</strong>
+                        </div>
+                    </a>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+</section>
+
+<%- include("../partials/client-footer") %>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

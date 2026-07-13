@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Building & Gala Dinner - VietBlueTour</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/teambuilding.css">
+    <link rel="stylesheet" href="/css/v25.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/typography.css">
+</head>
+<body>
+<%- include("../partials/client-header") %>
+
+<section class="v25-hero">
+    <div class="container">
+        <h1>Team Building & Gala Dinner</h1>
+        <p>Thiết kế chương trình gắn kết đội nhóm, du lịch doanh nghiệp và gala dinner theo mục tiêu riêng của từng công ty.</p>
+    </div>
+</section>
+
+<section class="breadcrumb-box">
+    <div class="container">
+        <a href="/">Trang chủ</a>
+        <span>/</span>
+        <strong>Team Building</strong>
+    </div>
+</section>
+
+<section class="v25-section">
+    <div class="container">
+        <div class="title">
+            <h2>CHƯƠNG TRÌNH TEAM BUILDING</h2>
+            <p>Những kịch bản linh hoạt cho doanh nghiệp, trường học và đoàn thể</p>
+        </div>
+
+        <div class="v25-grid">
+            <% (programs || []).forEach(function(program){ %>
+                <article class="v25-card">
+                    <img src="<%= program.image || '/images/banner/contact-banner.jpg' %>" alt="<%= program.name %>">
+                    <div class="v25-card-body">
+                        <h3><%= program.name %></h3>
+                        <p><%= program.description || "" %></p>
+
+                        <div class="v25-meta">
+                            <p><i class="fa-solid fa-location-dot"></i> <%= program.location || "Đang cập nhật" %></p>
+                            <p><i class="fa-solid fa-users"></i> <%= program.people || "Linh hoạt" %></p>
+                            <p><i class="fa-regular fa-clock"></i> <%= program.duration || "Theo yêu cầu" %></p>
+                            <p class="v25-price"><i class="fa-solid fa-tag"></i> <%= program.price || "Liên hệ" %></p>
+                        </div>
+
+                        <% if (program.album && program.album.length) { %>
+                            <div class="v25-mini-album">
+                                <% program.album.slice(0, 3).forEach(function(img){ %>
+                                    <img src="<%= img %>" alt="<%= program.name %>">
+                                <% }) %>
+                            </div>
+                        <% } %>
+                    </div>
+                </article>
+            <% }) %>
+        </div>
+    </div>
+</section>
+
+<section class="v25-consult">
+    <div class="container">
+        <div class="v25-consult-box">
+            <h2>Gửi yêu cầu tư vấn Team Building</h2>
+            <p>Cho VietBlueTour biết quy mô đoàn và địa điểm mong muốn, đội ngũ tư vấn sẽ gợi ý kịch bản phù hợp.</p>
+
+            <% if (consultationStatus === "success") { %>
+                <div class="v25-alert success">Bạn đã gửi yêu cầu thành công. VietBlueTour sẽ liên hệ lại sớm.</div>
+            <% } else if (consultationStatus === "missing") { %>
+                <div class="v25-alert error">Vui lòng nhập họ tên và số điện thoại.</div>
+            <% } else if (consultationStatus === "error") { %>
+                <div class="v25-alert error">Có lỗi xảy ra, vui lòng thử lại sau.</div>
+            <% } %>
+
+            <form method="POST" action="/consultation" class="v25-form-grid">
+                <input type="hidden" name="serviceType" value="teambuilding">
+                <div>
+                    <select name="serviceName">
+                        <% (programs || []).forEach(function(program){ %>
+                            <option value="<%= program.name %>"><%= program.name %></option>
+                        <% }) %>
+                    </select>
+                </div>
+                <div><input type="text" name="fullName" required placeholder="Họ và tên *"></div>
+                <div><input type="tel" name="phone" required placeholder="Số điện thoại *"></div>
+                <div><input type="email" name="email" placeholder="Email"></div>
+                <div><input type="text" name="company" placeholder="Tên công ty / đoàn"></div>
+                <div class="full"><textarea name="message" rows="4" placeholder="Số lượng khách, thời gian, địa điểm mong muốn..."></textarea></div>
+                <div class="full"><button type="submit" class="v25-submit"><i class="fa-solid fa-paper-plane"></i> Gửi yêu cầu tư vấn</button></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<%- include("../partials/client-footer") %>
+<script src="/js/main.js"></script>
+</body>
+</html>

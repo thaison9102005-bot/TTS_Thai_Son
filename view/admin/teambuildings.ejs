@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Team Building | VietBlueTour Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/admin-tour-extra.css">
+    <link rel="stylesheet" href="/css/typography.css">
+</head>
+<body>
+<div class="admin-layout">
+    <%- include("../partials/admin-sidebar", { activePage: "teambuildings" }) %>
+    <main class="admin-main">
+        <%- include("../partials/admin-header", { pageTitle: "Quản lý Team Building", pageSubtitle: "Thêm, sửa, ẩn hiện chương trình Team Building" }) %>
+
+        <section class="stats-grid">
+            <div class="stat-card blue"><div><p>Tổng chương trình</p><h2><%= totalPrograms %></h2></div><i class="fa-solid fa-people-group"></i></div>
+            <div class="stat-card green"><div><p>Đang hiển thị</p><h2><%= activePrograms %></h2></div><i class="fa-solid fa-eye"></i></div>
+            <div class="stat-card orange"><div><p>Đang ẩn</p><h2><%= hiddenPrograms %></h2></div><i class="fa-solid fa-eye-slash"></i></div>
+        </section>
+
+        <section class="content-card">
+            <div class="card-title-row">
+                <div>
+                    <h3>Danh sách chương trình</h3>
+                    <p>Tìm kiếm theo tên, địa điểm hoặc mô tả</p>
+                </div>
+                <a href="/admin/teambuildings/add" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Thêm chương trình</a>
+            </div>
+
+            <form method="GET" action="/admin/teambuildings" class="filter-form">
+                <div class="row g-3">
+                    <div class="col-lg-7"><input type="text" name="keyword" value="<%= keyword %>" class="form-control" placeholder="Tìm chương trình..."></div>
+                    <div class="col-lg-3">
+                        <select name="status" class="form-select">
+                            <option value="">Tất cả trạng thái</option>
+                            <option value="active" <%= status === "active" ? "selected" : "" %>>Hiển thị</option>
+                            <option value="hidden" <%= status === "hidden" ? "selected" : "" %>>Đang ẩn</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2 d-flex gap-2">
+                        <button class="btn btn-primary w-100" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Tìm</button>
+                        <a href="/admin/teambuildings" class="btn btn-light border">Xóa</a>
+                    </div>
+                </div>
+            </form>
+
+            <div class="table-responsive mt-4">
+                <table class="table admin-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Ảnh</th>
+                            <th>Chương trình</th>
+                            <th>Địa điểm</th>
+                            <th>Giá</th>
+                            <th>Quy mô</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (programs.length === 0) { %>
+                            <tr><td colspan="7" class="text-center empty-text">Chưa có chương trình nào</td></tr>
+                        <% } %>
+                        <% programs.forEach(item => { %>
+                            <tr>
+                                <td><img src="<%= item.image || '/images/banner/contact-banner.jpg' %>" alt="<%= item.name %>" class="admin-thumb wide"></td>
+                                <td><strong><%= item.name %></strong><br><small><%= item.slug %></small><br><small><%= item.description || "" %></small></td>
+                                <td><%= item.location || "" %></td>
+                                <td><strong><%= item.price || "Liên hệ" %></strong></td>
+                                <td><%= item.people || "" %><br><small><%= item.duration || "" %></small></td>
+                                <td><span class="badge-status <%= item.isActive === false ? 'danger' : 'success' %>"><%= item.isActive === false ? 'Đang ẩn' : 'Hiển thị' %></span></td>
+                                <td>
+                                    <div class="action-group">
+                                        <form method="POST" action="/admin/teambuildings/<%= item._id %>/toggle">
+                                            <button class="btn btn-sm <%= item.isActive === false ? 'btn-outline-success' : 'btn-outline-warning' %>" title="Ẩn/hiện"><i class="fa-solid <%= item.isActive === false ? 'fa-eye' : 'fa-eye-slash' %>"></i></button>
+                                        </form>
+                                        <a href="/admin/teambuildings/edit/<%= item._id %>" class="btn btn-sm btn-outline-primary" title="Sửa"><i class="fa-solid fa-pen"></i></a>
+                                        <form method="POST" action="/admin/teambuildings/<%= item._id %>/delete" class="delete-form">
+                                            <button class="btn btn-sm btn-outline-danger" title="Xóa"><i class="fa-solid fa-trash"></i></button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+<%- include("../partials/admin-footer") %>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - VietBlueTour</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/typography.css">
+</head>
+<body>
+<%- include("../partials/client-header") %>
+
+<section class="auth-banner">
+    <div class="auth-banner-content">
+        <span>VietBlueTour</span>
+        <h1>Đăng nhập</h1>
+        <p>Đăng nhập để đặt tour nhanh hơn và tự điền thông tin liên hệ.</p>
+    </div>
+</section>
+
+<section class="auth-page">
+    <div class="auth-card">
+        <div class="auth-title">
+            <span><i class="fa-solid fa-right-to-bracket"></i></span>
+            <div>
+                <h2>Đăng nhập khách hàng</h2>
+                <p>Vui lòng nhập email và mật khẩu của bạn.</p>
+            </div>
+        </div>
+
+        <% if (error) { %>
+            <p class="auth-error"><%= error %></p>
+        <% } %>
+
+        <form method="POST" action="/login">
+            <div class="auth-group">
+                <label>Email</label>
+                <input type="email" name="email" value="<%= email || '' %>" required placeholder="Nhập email">
+            </div>
+
+            <div class="auth-group">
+                <label>Mật khẩu</label>
+                <input type="password" name="password" required placeholder="Nhập mật khẩu">
+            </div>
+
+            <button type="submit" class="auth-submit">
+                <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập
+            </button>
+        </form>
+
+        <p class="auth-switch">Chưa có tài khoản? <a href="/register">Đăng ký ngay</a></p>
+    </div>
+</section>
+
+<%- include("../partials/client-footer") %>
+<script src="/js/main.js"></script>
+</body>
+</html>

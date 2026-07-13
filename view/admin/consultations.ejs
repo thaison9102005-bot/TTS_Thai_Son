@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yêu cầu tư vấn | VietBlueTour Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/v24.css">
+    <link rel="stylesheet" href="/css/typography.css">
+</head>
+<body>
+<div class="admin-layout">
+    <%- include("../partials/admin-sidebar", { activePage: "consultations" }) %>
+    <main class="admin-main">
+        <%- include("../partials/admin-header", { pageTitle: "Yêu cầu tư vấn", pageSubtitle: "Theo dõi khách gửi yêu cầu từ Visa và Team Building" }) %>
+
+        <section class="stats-grid">
+            <div class="stat-card blue"><div><p>Tổng yêu cầu</p><h2><%= totalConsultations %></h2></div><i class="fa-solid fa-comments"></i></div>
+            <div class="stat-card orange"><div><p>Mới gửi</p><h2><%= newConsultations %></h2></div><i class="fa-solid fa-bell"></i></div>
+            <div class="stat-card green"><div><p>Hoàn thành</p><h2><%= doneConsultations %></h2></div><i class="fa-solid fa-circle-check"></i></div>
+        </section>
+
+        <section class="content-card">
+            <div class="card-title-row">
+                <div>
+                    <h3>Danh sách yêu cầu</h3>
+                    <p>Tìm theo khách hàng, dịch vụ, điện thoại hoặc email</p>
+                </div>
+            </div>
+
+            <form method="GET" action="/admin/consultations" class="filter-form">
+                <div class="row g-3">
+                    <div class="col-lg-5"><input type="text" name="keyword" value="<%= keyword %>" class="form-control" placeholder="Tìm yêu cầu tư vấn..."></div>
+                    <div class="col-lg-3">
+                        <select name="serviceType" class="form-select">
+                            <option value="">Tất cả dịch vụ</option>
+                            <option value="visa" <%= serviceType === "visa" ? "selected" : "" %>>Visa</option>
+                            <option value="teambuilding" <%= serviceType === "teambuilding" ? "selected" : "" %>>Team Building</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2">
+                        <select name="status" class="form-select">
+                            <option value="">Tất cả trạng thái</option>
+                            <% statuses.forEach(function(item){ %>
+                                <option value="<%= item %>" <%= status === item ? "selected" : "" %>><%= item %></option>
+                            <% }) %>
+                        </select>
+                    </div>
+                    <div class="col-lg-2 d-flex gap-2">
+                        <button class="btn btn-primary w-100" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Tìm</button>
+                        <a href="/admin/consultations" class="btn btn-light border">Xóa</a>
+                    </div>
+                </div>
+            </form>
+
+            <div class="table-responsive mt-4">
+                <table class="table admin-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Khách hàng</th>
+                            <th>Dịch vụ</th>
+                            <th>Nội dung</th>
+                            <th>Trạng thái</th>
+                            <th>Ngày gửi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (consultations.length === 0) { %>
+                            <tr>
+                                <td colspan="5">
+                                    <div class="v24-empty">
+                                        <i class="fa-regular fa-message"></i>
+                                        <strong>Chưa có yêu cầu tư vấn</strong>
+                                        <span>Khi khách gửi form từ Visa hoặc Team Building, dữ liệu sẽ xuất hiện tại đây.</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% } %>
+                        <% consultations.forEach(item => { %>
+                            <tr>
+                                <td>
+                                    <strong><%= item.fullName %></strong><br>
+                                    <small><i class="fa-solid fa-phone"></i> <%= item.phone %></small><br>
+                                    <small><i class="fa-solid fa-envelope"></i> <%= item.email || "" %></small>
+                                    <% if (item.company) { %><br><small><i class="fa-solid fa-building"></i> <%= item.company %></small><% } %>
+                                </td>
+                                <td>
+                                    <span class="badge-status info"><%= item.serviceType === "visa" ? "Visa" : "Team Building" %></span><br>
+                                    <strong><%= item.serviceName || "Tư vấn chung" %></strong>
+                                </td>
+                                <td><%= item.message || "Khách chưa nhập nội dung thêm" %></td>
+                                <td>
+                                    <form method="POST" action="/admin/consultations/<%= item._id %>/status" class="status-change-form">
+                                        <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                                            <% statuses.forEach(function(statusItem){ %>
+                                                <option value="<%= statusItem %>" <%= item.status === statusItem ? "selected" : "" %>><%= statusItem %></option>
+                                            <% }) %>
+                                        </select>
+                                    </form>
+                                </td>
+                                <td><%= item.createdAt ? item.createdAt.toLocaleDateString("vi-VN") : "" %></td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+<%- include("../partials/admin-footer") %>
+</body>
+</html>

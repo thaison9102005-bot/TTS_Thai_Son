@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %> | VietBlueTour Admin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/css/admin-tour-form.css">
+    <link rel="stylesheet" href="/css/typography.css">
+</head>
+<body>
+
+<div class="admin-layout">
+    <%- include("../partials/admin-sidebar", { activePage: "news" }) %>
+
+    <main class="admin-main">
+        <%- include("../partials/admin-header", { pageTitle, pageSubtitle }) %>
+
+        <form method="POST" action="<%= action %>" class="content-card admin-form" enctype="multipart/form-data">
+            <div class="card-title-row">
+                <div>
+                    <h3>Thông tin bài viết</h3>
+                    <p><%= mode === "edit" ? "Cập nhật bài viết đang có" : "Nhập nội dung bài viết mới" %></p>
+                </div>
+
+                <a href="/admin/news" class="btn btn-outline-primary">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Quay lại
+                </a>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="form-section">
+                        <h4>Nội dung chính</h4>
+
+                        <div class="mb-3">
+                            <label class="form-label">Tiêu đề *</label>
+                            <input type="text" name="title" class="form-control" required value="<%= news.title || '' %>">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Slug</label>
+                            <input type="text" name="slug" class="form-control" value="<%= news.slug || '' %>" placeholder="Bỏ trống để tự tạo">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Mô tả ngắn</label>
+                            <textarea name="summary" class="form-control" rows="3"><%= news.summary || '' %></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Nội dung</label>
+                            <textarea name="content" class="form-control" rows="10"><%= news.content || '' %></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="form-section">
+                        <h4>Hiển thị</h4>
+
+                        <div class="mb-3">
+                            <label class="form-label">Tác giả</label>
+                            <input type="text" name="author" class="form-control" value="<%= news.author || 'VietBlueTour' %>">
+                        </div>
+
+                        <% if (mode === "edit" && news.image) { %>
+                            <label class="form-label">Ảnh hiện tại</label>
+                            <img src="<%= news.image %>" alt="<%= news.title %>" class="admin-form-preview">
+                            <input type="hidden" name="currentImage" value="<%= news.image %>">
+                        <% } %>
+
+                        <div class="mb-3">
+                            <label class="form-label">Ảnh đại diện</label>
+                            <input type="file" name="image" class="form-control" accept="image/*">
+                        </div>
+
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" name="isActive" id="isActive" <%= news.isActive === false ? "" : "checked" %>>
+                            <label class="form-check-label" for="isActive">Hiển thị trên website</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="/admin/news" class="btn btn-light border">Hủy</a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    <%= mode === "edit" ? "Cập nhật tin" : "Lưu tin" %>
+                </button>
+            </div>
+        </form>
+    </main>
+</div>
+
+<%- include("../partials/admin-footer") %>
+
+</body>
+</html>

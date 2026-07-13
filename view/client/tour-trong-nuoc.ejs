@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Trong Nước - VietBlueTour</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/tour-trong-nuoc.css">
+    <link rel="stylesheet" href="/css/v24.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/typography.css">
+</head>
+
+<body>
+<%- include("../partials/client-header") %>
+
+<!-- BANNER TOUR TRONG NƯỚC -->
+<section class="domestic-page-banner">
+    <div class="domestic-banner-overlay">
+        <h1>Tour Trong Nước</h1>
+        <p>Khám phá vẻ đẹp Việt Nam cùng VietBlueTour</p>
+    </div>
+</section>
+
+<!-- BREADCRUMB -->
+<section class="breadcrumb-box">
+    <div class="container">
+        <a href="/">Trang chủ</a>
+        <span>/</span>
+        <strong>Tour trong nước</strong>
+    </div>
+</section>
+
+<!-- BỘ LỌC TOUR -->
+<section class="domestic-filter">
+    <div class="container">
+        <div class="filter-box">
+            <div class="filter-item">
+                <label>Khởi hành</label>
+                <select id="filterStart">
+                    <option value="all">Tất cả</option>
+                    <option value="ha-noi">Hà Nội</option>
+                    <option value="hcm">TP. Hồ Chí Minh</option>
+                    <option value="da-nang">Đà Nẵng</option>
+                </select>
+            </div>
+
+            <div class="filter-item">
+                <label>Điểm đến</label>
+                <input type="text" id="filterKeyword" placeholder="Nhập điểm đến...">
+            </div>
+
+            <div class="filter-item">
+                <label>Thời gian</label>
+                <select id="filterDay">
+                    <option value="all">Tất cả</option>
+                    <option value="2">2 ngày 1 đêm</option>
+                    <option value="3">3 ngày 2 đêm</option>
+                    <option value="4">4 ngày 3 đêm</option>
+                </select>
+            </div>
+
+            <div class="filter-item">
+                <label>Mức giá</label>
+                <select id="filterPrice">
+                    <option value="all">Tất cả</option>
+                    <option value="under5">Dưới 5 triệu</option>
+                    <option value="5to10">5 - 10 triệu</option>
+                    <option value="over10">Trên 10 triệu</option>
+                </select>
+            </div>
+
+            <button class="filter-btn" id="filterBtn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Tìm tour
+            </button>
+
+            <button class="reset-btn" id="resetBtn">
+                <i class="fa-solid fa-rotate-left"></i>
+                Đặt lại
+            </button>
+        </div>
+
+        <p class="filter-result" id="filterResult">Hiển thị tất cả tour hiện có</p>
+    </div>
+</section>
+
+<!-- DANH SÁCH TOUR -->
+<section class="domestic-tour">
+    <div class="container">
+
+        <div class="title">
+            <h2>DANH SÁCH TOUR TRONG NƯỚC</h2>
+            <p>Những hành trình nổi bật được khách hàng lựa chọn nhiều nhất</p>
+        </div>
+
+        <div class="domestic-tour-list">
+            <%
+                const pageTours = (typeof tours !== "undefined" && Array.isArray(tours)) ? tours : [];
+
+                function toSlugText(value){
+                    return String(value || "")
+                        .toLowerCase()
+                        .normalize("NFD")
+                        .replace(/[\u0300-\u036f]/g, "")
+                        .replace(/đ/g, "d")
+                        .replace(/[^a-z0-9]+/g, "-")
+                        .replace(/^-+|-+$/g, "");
+                }
+
+                function toSearchText(value){
+                    return String(value || "")
+                        .toLowerCase()
+                        .normalize("NFD")
+                        .replace(/[\u0300-\u036f]/g, "")
+                        .replace(/đ/g, "d");
+                }
+
+                function priceNumber(price){
+                    return Number(String(price || "0").replace(/\D/g, ""));
+                }
+
+                function dayNumber(duration){
+                    const match = String(duration || "").match(/\d+/);
+                    return match ? match[0] : "";
+                }
+            %>
+
+            <% pageTours.forEach(function(tour){ %>
+                <div class="domestic-tour-card"
+                     data-start="<%= toSlugText(tour.start) %>"
+                     data-destination="<%= toSearchText(tour.name + ' ' + (tour.description || '')) %>"
+                     data-day="<%= dayNumber(tour.duration) %>"
+                     data-price="<%= priceNumber(tour.price) %>">
+
+                    <div class="tour-img">
+                        <img src="<%= tour.images && tour.images.length ? tour.images[0] : '/images/logo/logo.png' %>" alt="<%= tour.name %>">
+                        <% if (tour.badge) { %><span class="badge-hot"><%= tour.badge %></span><% } %>
+                        <% if (tour.oldPrice) { %><span class="badge-sale">SALE</span><% } %>
+                    </div>
+
+                    <div class="domestic-tour-content">
+                        <h3><%= tour.name %></h3>
+                        <p class="rating">⭐⭐⭐⭐⭐ <span>(<%= tour.rating || 'Đang cập nhật' %>)</span></p>
+                        <p><i class="fa-regular fa-clock"></i> <%= tour.duration %></p>
+                        <p><i class="fa-solid fa-location-dot"></i> Khởi hành từ <%= tour.start %></p>
+                        <p class="slot"><%= tour.slot || 'Còn chỗ' %></p>
+
+                        <div class="price">
+                            <% if (tour.oldPrice) { %><del><%= tour.oldPrice %></del><% } %>
+                            <strong><%= tour.price %></strong>
+                        </div>
+
+                        <div class="tour-actions">
+                            <a href="/booking?tour=<%= tour.slug %>" class="book-btn">Đặt ngay</a>
+                            <a href="/tour-detail/<%= tour.slug %>" class="detail-btn">Chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+
+            <div class="v24-empty tour-empty" id="tourEmpty" style="display:none;">
+                <i class="fa-solid fa-route"></i>
+                <strong>Không tìm thấy tour phù hợp</strong>
+                <span>Thử đổi điểm đến, điểm khởi hành, thời gian hoặc mức giá.</span>
+            </div>
+        </div>
+
+        <div class="v24-pagination" id="tourPagination"></div>
+    </div>
+</section>
+<%- include("../partials/client-footer") %>
+
+<script src="/js/main.js"></script>
+
+<script>
+    const filterBtn = document.getElementById("filterBtn");
+    const filterStart = document.getElementById("filterStart");
+    const filterKeyword = document.getElementById("filterKeyword");
+    const filterDay = document.getElementById("filterDay");
+    const filterPrice = document.getElementById("filterPrice");
+    const filterResult = document.getElementById("filterResult");
+    const resetBtn = document.getElementById("resetBtn");
+    const tourCards = Array.from(document.querySelectorAll(".domestic-tour-card"));
+    const tourPagination = document.getElementById("tourPagination");
+    const tourEmpty = document.getElementById("tourEmpty");
+    const pageSize = 6;
+    let filteredCards = [...tourCards];
+    let currentPage = 1;
+
+    function checkPrice(price, type) {
+        if (type === "all") return true;
+        if (type === "under5") return price < 5000000;
+        if (type === "5to10") return price >= 5000000 && price <= 10000000;
+        if (type === "over10") return price > 10000000;
+        return true;
+    }
+
+    function toSearchText(value) {
+        return String(value || "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d");
+    }
+
+    function renderPagination(totalPages) {
+        if (!tourPagination) return;
+        tourPagination.innerHTML = "";
+        if (totalPages <= 1) return;
+
+        const makeButton = (label, page, className = "") => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.innerHTML = label;
+            btn.className = className;
+            btn.addEventListener("click", () => renderPage(page));
+            tourPagination.appendChild(btn);
+        };
+
+        makeButton('<i class="fa-solid fa-chevron-left"></i>', Math.max(1, currentPage - 1), currentPage === 1 ? "disabled" : "");
+
+        for (let page = 1; page <= totalPages; page++) {
+            if (page === 1 || page === totalPages || Math.abs(page - currentPage) <= 1) {
+                makeButton(String(page), page, page === currentPage ? "active" : "");
+            }
+        }
+
+        makeButton('<i class="fa-solid fa-chevron-right"></i>', Math.min(totalPages, currentPage + 1), currentPage === totalPages ? "disabled" : "");
+    }
+
+    function renderPage(page) {
+        const totalPages = Math.max(1, Math.ceil(filteredCards.length / pageSize));
+        currentPage = Math.min(Math.max(page, 1), totalPages);
+        const start = (currentPage - 1) * pageSize;
+        const end = start + pageSize;
+
+        tourCards.forEach(card => card.style.display = "none");
+        filteredCards.slice(start, end).forEach(card => card.style.display = "block");
+
+        if (tourEmpty) {
+            tourEmpty.style.display = filteredCards.length === 0 ? "flex" : "none";
+        }
+
+        renderPagination(totalPages);
+    }
+
+    function filterTours(page = 1) {
+        const startValue = filterStart.value;
+        const keywordValue = toSearchText(filterKeyword.value.trim());
+        const dayValue = filterDay.value;
+        const priceValue = filterPrice.value;
+
+        filteredCards = tourCards.filter(card => {
+            const cardStart = card.dataset.start;
+            const cardDestination = toSearchText(card.dataset.destination);
+            const cardDay = card.dataset.day;
+            const cardPrice = Number(card.dataset.price);
+            let isShow = true;
+
+            if (startValue !== "all" && cardStart !== startValue) {
+                isShow = false;
+            }
+
+            if (keywordValue !== "" && !cardDestination.includes(keywordValue)) {
+                isShow = false;
+            }
+
+            if (dayValue !== "all" && cardDay !== dayValue) {
+                isShow = false;
+            }
+
+            if (!checkPrice(cardPrice, priceValue)) {
+                isShow = false;
+            }
+
+            return isShow;
+        });
+
+        filterResult.innerText = filteredCards.length > 0
+            ? "Tìm thấy " + filteredCards.length + " tour phù hợp"
+            : "Không tìm thấy tour phù hợp";
+
+        renderPage(page);
+    }
+
+    if (filterBtn) {
+        filterBtn.addEventListener("click", () => filterTours(1));
+    }
+
+    if (filterKeyword) {
+        filterKeyword.addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                filterTours(1);
+            }
+        });
+    }
+
+    [filterStart, filterDay, filterPrice].forEach(item => {
+        if (item) item.addEventListener("change", () => filterTours(1));
+    });
+
+    if (resetBtn) {
+        resetBtn.addEventListener("click", function() {
+            filterStart.value = "all";
+            filterKeyword.value = "";
+            filterDay.value = "all";
+            filterPrice.value = "all";
+            filterTours(1);
+        });
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const destinationParam = params.get("destination");
+
+    if (destinationParam) {
+        filterKeyword.value = destinationParam.replace(/-/g, " ");
+    }
+
+    filterTours(1);
+</script>
+
+</body>
+</html>

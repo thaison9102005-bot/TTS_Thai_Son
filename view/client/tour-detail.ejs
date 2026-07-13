@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= tour.name %> - VietBlueTour</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/tour-detail.css?v=modern-travel-2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/typography.css">
+</head>
+
+<body>
+<%- include("../partials/client-header") %>
+
+<%
+    const mainImage = (tour.images && tour.images.length) ? tour.images[0] : "/images/banner/default.jpg";
+    const firstDeparture = (tour.departures && tour.departures.length)
+        ? tour.departures[0]
+        : { date: "Đang cập nhật", code: tour.code || "Đang cập nhật", price: tour.price || "Đang cập nhật" };
+%>
+
+<section class="tour-detail-banner" style="background-image: linear-gradient(rgba(0,61,115,.62), rgba(0,61,115,.62)), url('<%= mainImage %>');">
+    <div class="tour-detail-overlay">
+        <h1><%= tour.name %></h1>
+        <p>Thông tin hành trình, lịch trình và dịch vụ đi kèm</p>
+    </div>
+</section>
+
+<section class="breadcrumb-box">
+    <div class="container">
+        <a href="/">Trang chủ</a>
+        <span>/</span>
+        <a href="<%= tour.category === 'domestic' ? '/tour-trong-nuoc' : '/tour-nuoc-ngoai' %>">
+            <%= tour.category === 'domestic' ? 'Tour trong nước' : 'Tour nước ngoài' %>
+        </a>
+        <span>/</span>
+        <strong><%= tour.name %></strong>
+    </div>
+</section>
+
+<section class="tour-detail-page">
+    <div class="container detail-layout">
+
+        <div class="detail-main">
+            <div class="tour-heading">
+                <span class="tour-code">Mã tour: <%= tour.code %></span>
+                <h2><%= tour.name %></h2>
+                <p class="rating">
+                    <span class="rating-stars" aria-label="5 sao">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </span>
+                    <span><%= tour.rating %> | 2.468 lượt quan tâm</span>
+                </p>
+            </div>
+
+            <div class="tour-gallery">
+                <div class="main-image">
+                    <img id="mainTourImage" src="<%= mainImage %>" alt="<%= tour.name %>">
+                </div>
+                <div class="thumb-list" id="tourThumbList"></div>
+            </div>
+
+            <div class="quick-info">
+                <div class="info-item"><i class="fa-regular fa-clock"></i><div><span>Thời gian</span><strong><%= tour.duration %></strong></div></div>
+                <div class="info-item"><i class="fa-solid fa-location-dot"></i><div><span>Khởi hành</span><strong><%= tour.start %></strong></div></div>
+                <div class="info-item"><i class="fa-solid fa-plane-departure"></i><div><span>Phương tiện</span><strong><%= tour.vehicle %></strong></div></div>
+                <div class="info-item"><i class="fa-solid fa-calendar-days"></i><div><span>Lịch khởi hành</span><strong>Hàng tuần</strong></div></div>
+            </div>
+
+            <div class="detail-tabs">
+                <a href="#thong-tin">Thông tin</a>
+                <a href="#lich-khoi-hanh">Lịch khởi hành</a>
+                <a href="#lich-trinh">Lịch trình</a>
+                <a href="#bao-gom">Giá bao gồm</a>
+                <a href="#khong-bao-gom">Không bao gồm</a>
+                <a href="#dieu-kien">Điều kiện hủy</a>
+            </div>
+
+            <div class="detail-box" id="thong-tin">
+                <h3>Giới thiệu tour</h3>
+                <p><%= tour.description %></p>
+
+                <% if (tour.highlights && tour.highlights.length > 0) { %>
+                    <ul class="check-list">
+                        <% tour.highlights.forEach(item => { %>
+                            <li><%= item %></li>
+                        <% }) %>
+                    </ul>
+                <% } %>
+            </div>
+
+            <div class="detail-box departure-box" id="lich-khoi-hanh">
+                <h3>Lịch trình khởi hành</h3>
+
+                <div class="month-tabs">
+                    <button type="button" class="month-btn active">Tháng 7<br><span>2026</span></button>
+                    <button type="button" class="month-btn">Tháng 8<br><span>2026</span></button>
+                    <button type="button" class="month-btn">Tháng 9<br><span>2026</span></button>
+                    <button type="button" class="month-btn">Tháng 10<br><span>2026</span></button>
+                </div>
+
+                <div class="departure-list">
+                    <% (tour.departures || []).forEach((item, index) => { %>
+                        <div class="departure-row <%= index === 0 ? 'active' : '' %>"
+                             data-date="<%= item.date %>"
+                             data-code="<%= item.code %>"
+                             data-price="<%= item.price %>">
+                            <div class="depart-date"><%= item.date %></div>
+                            <div class="depart-code"><i class="fa-regular fa-rectangle-list"></i> <%= item.code %></div>
+                            <div class="depart-price"><%= item.price.replace(' VNĐ', 'đ') %></div>
+                            <button type="button" class="choose-date-btn"><%= index === 0 ? 'Đã chọn' : 'Chọn' %></button>
+                        </div>
+                    <% }) %>
+                </div>
+            </div>
+
+            <div class="detail-box" id="lich-trinh">
+                <h3>Lịch trình tour</h3>
+                <div class="timeline">
+                    <% tour.itinerary.forEach(item => { %>
+                        <div class="timeline-item">
+                            <div class="day"><%= item.day %></div>
+                            <div class="timeline-content">
+                                <h4><%= item.title %></h4>
+                                <p><%= item.content %></p>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+            </div>
+
+            <div class="detail-box" id="bao-gom">
+                <h3>Giá tour bao gồm</h3>
+                <ul class="check-list">
+                    <li>Xe du lịch đời mới phục vụ theo chương trình.</li>
+                    <li>Khách sạn tiêu chuẩn theo chương trình tour.</li>
+                    <li>Các bữa ăn theo lịch trình.</li>
+                    <li>Vé tham quan các điểm trong chương trình.</li>
+                    <li>Hướng dẫn viên chuyên nghiệp, nhiệt tình.</li>
+                    <li>Bảo hiểm du lịch theo quy định.</li>
+                </ul>
+            </div>
+
+            <div class="detail-box" id="khong-bao-gom">
+                <h3>Giá tour không bao gồm</h3>
+                <ul class="x-list">
+                    <li>Chi phí cá nhân ngoài chương trình.</li>
+                    <li>Đồ uống trong các bữa ăn.</li>
+                    <li>Thuế VAT nếu khách hàng yêu cầu xuất hóa đơn.</li>
+                    <li>Chi phí phát sinh do thay đổi lịch trình ngoài mong muốn.</li>
+                </ul>
+            </div>
+
+            <div class="detail-box" id="dieu-kien">
+                <h3>Điều kiện hủy tour</h3>
+                <p>Khách hàng vui lòng thông báo hủy tour trước ngày khởi hành để được hỗ trợ theo chính sách của công ty.</p>
+                <div class="policy-grid">
+                    <div><strong>Trước 15 ngày</strong><span>Hỗ trợ hoàn/hủy theo điều kiện dịch vụ.</span></div>
+                    <div><strong>Trước 7 - 14 ngày</strong><span>Có thể phát sinh phí hủy.</span></div>
+                    <div><strong>Dưới 7 ngày</strong><span>Phí hủy theo quy định từng dịch vụ.</span></div>
+                </div>
+            </div>
+
+        </div>
+
+        <aside class="detail-sidebar">
+            <div class="booking-card booking-summary-card">
+                <div class="summary-line">
+                    <span><i class="fa-regular fa-shield"></i> Mã chương trình:</span>
+                    <strong id="selectedCode"><%= firstDeparture.code %></strong>
+                </div>
+
+                <div class="summary-line">
+                    <span><i class="fa-regular fa-clock"></i> Thời gian:</span>
+                    <strong><%= tour.duration %></strong>
+                </div>
+
+                <div class="summary-price-row">
+                    <div>
+                        <span>Giá từ:</span>
+                        <strong id="selectedPrice"><%= String(firstDeparture.price || tour.price).replace(' VNĐ', 'đ') %></strong>
+                    </div>
+
+                    <a href="tel:0969691889" class="call-round" title="Gọi tư vấn">
+                        <i class="fa-solid fa-phone"></i>
+                    </a>
+
+                    <a href="#lich-khoi-hanh" class="choose-main-btn" id="chooseDateLink">Chọn ngày</a>
+                </div>
+
+                <div class="selected-date-box">
+                    <span>Ngày đã chọn</span>
+                    <strong id="selectedDate"><%= firstDeparture.date %></strong>
+                </div>
+
+                <a href="/booking?tour=<%= tour.slug %>&date=<%= encodeURIComponent(firstDeparture.date) %>" class="book-now-btn" id="bookNowBtn">
+                    <i class="fa-solid fa-paper-plane"></i> Đặt tour
+                </a>
+
+                <p class="booking-note">Bạn cần chọn ngày khởi hành trước khi đặt tour.</p>
+            </div>
+
+        </aside>
+    </div>
+
+    <div class="container related-container">
+        <div class="related-tour">
+                <div class="title">
+                    <h2>TOUR LIÊN QUAN</h2>
+                    <p>Một số hành trình khác có thể phù hợp với bạn</p>
+                </div>
+
+                <div class="related-list">
+                    <% if (relatedTours && relatedTours.length > 0) { %>
+                        <% relatedTours.forEach(item => { %>
+                            <a href="/tour-detail/<%= item.slug %>" class="related-card">
+                                <img src="<%= (item.images && item.images.length) ? item.images[0] : '/images/logo/logo.png' %>" alt="<%= item.name %>">
+                                <div>
+                                    <h4><%= item.name %></h4>
+                                    <p><%= item.duration %></p>
+                                    <strong><%= item.price %></strong>
+                                </div>
+                            </a>
+                        <% }) %>
+                    <% } else { %>
+                        <p class="filter-result">Đang cập nhật thêm tour liên quan...</p>
+                    <% } %>
+                </div>
+        </div>
+
+    </div>
+</section>
+<%- include("../partials/client-footer") %>
+
+<div id="tourImageData"
+     data-slug="<%= tour.slug %>"
+     data-price="<%= tour.price %>"
+     data-images='<%- JSON.stringify(tour.images || []) %>'
+     data-name="<%= tour.name %>"></div>
+
+<script src="/js/main.js"></script>
+<script src="/js/tour-detail.js"></script>
+
+</body>
+</html>

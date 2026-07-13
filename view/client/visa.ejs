@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dịch vụ Visa - VietBlueTour</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/visa.css">
+    <link rel="stylesheet" href="/css/v25.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/typography.css">
+</head>
+<body>
+<%- include("../partials/client-header") %>
+
+<section class="v25-hero">
+    <div class="container">
+        <h1>Dịch vụ Visa</h1>
+        <p>Hỗ trợ tư vấn hồ sơ Visa du lịch, công tác và đoàn khách với quy trình rõ ràng, nhanh gọn và dễ theo dõi.</p>
+    </div>
+</section>
+
+<section class="breadcrumb-box">
+    <div class="container">
+        <a href="/">Trang chủ</a>
+        <span>/</span>
+        <strong>Visa</strong>
+    </div>
+</section>
+
+<section class="v25-section">
+    <div class="container">
+        <div class="title">
+            <h2>DỊCH VỤ VISA</h2>
+            <p>Các gói tư vấn Visa được VietBlueTour hỗ trợ theo từng quốc gia</p>
+        </div>
+
+        <div class="v25-grid">
+            <% (visas || []).forEach(function(visa){ %>
+                <article class="v25-card">
+                    <img src="<%= visa.image || '/images/news/news3.jpg' %>" alt="<%= visa.name %>">
+                    <div class="v25-card-body">
+                        <h3><%= visa.name %></h3>
+                        <p><%= visa.description || "" %></p>
+
+                        <div class="v25-meta">
+                            <p><i class="fa-solid fa-globe"></i> <%= visa.country || "Đang cập nhật" %></p>
+                            <p><i class="fa-regular fa-clock"></i> <%= visa.processingTime || "Liên hệ" %></p>
+                            <p><i class="fa-solid fa-passport"></i> <%= visa.validity || "Theo hồ sơ" %></p>
+                            <p class="v25-price"><i class="fa-solid fa-tag"></i> <%= visa.price || "Liên hệ" %></p>
+                        </div>
+
+                        <% if (visa.documents && visa.documents.length) { %>
+                            <ul class="v25-list">
+                                <% visa.documents.slice(0, 4).forEach(function(doc){ %>
+                                    <li><%= doc %></li>
+                                <% }) %>
+                            </ul>
+                        <% } %>
+                    </div>
+                </article>
+            <% }) %>
+        </div>
+    </div>
+</section>
+
+<section class="v25-consult">
+    <div class="container">
+        <div class="v25-consult-box">
+            <h2>Gửi yêu cầu tư vấn Visa</h2>
+            <p>Để lại thông tin, VietBlueTour sẽ liên hệ lại và tư vấn hồ sơ phù hợp.</p>
+
+            <% if (consultationStatus === "success") { %>
+                <div class="v25-alert success">Bạn đã gửi yêu cầu thành công. VietBlueTour sẽ liên hệ lại sớm.</div>
+            <% } else if (consultationStatus === "missing") { %>
+                <div class="v25-alert error">Vui lòng nhập họ tên và số điện thoại.</div>
+            <% } else if (consultationStatus === "error") { %>
+                <div class="v25-alert error">Có lỗi xảy ra, vui lòng thử lại sau.</div>
+            <% } %>
+
+            <form method="POST" action="/consultation" class="v25-form-grid">
+                <input type="hidden" name="serviceType" value="visa">
+                <div>
+                    <select name="serviceName">
+                        <% (visas || []).forEach(function(visa){ %>
+                            <option value="<%= visa.name %>"><%= visa.name %></option>
+                        <% }) %>
+                    </select>
+                </div>
+                <div><input type="text" name="fullName" required placeholder="Họ và tên *"></div>
+                <div><input type="tel" name="phone" required placeholder="Số điện thoại *"></div>
+                <div><input type="email" name="email" placeholder="Email"></div>
+                <div class="full"><textarea name="message" rows="4" placeholder="Nhu cầu tư vấn hoặc quốc gia bạn muốn xin Visa"></textarea></div>
+                <div class="full"><button type="submit" class="v25-submit"><i class="fa-solid fa-paper-plane"></i> Gửi yêu cầu tư vấn</button></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<%- include("../partials/client-footer") %>
+<script src="/js/main.js"></script>
+</body>
+</html>

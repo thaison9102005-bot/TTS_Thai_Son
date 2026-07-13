@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= news.title %> - VietBlueTour</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/news.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/typography.css">
+</head>
+<body>
+<%- include("../partials/client-header") %>
+
+<section class="news-detail-banner" style="background-image: linear-gradient(rgba(0,61,115,.7), rgba(0,61,115,.58)), url('<%= news.image || "/images/news/news1.jpg" %>');">
+    <div class="news-banner-content">
+        <h1><%= news.title %></h1>
+        <p><i class="fa-regular fa-calendar"></i> <%= news.createdAt ? news.createdAt.toLocaleDateString("vi-VN") : "" %> | <%= news.author || "VietBlueTour" %></p>
+    </div>
+</section>
+
+<section class="breadcrumb-box">
+    <div class="container">
+        <a href="/">Trang chủ</a>
+        <span>/</span>
+        <a href="/news">Tin tức</a>
+        <span>/</span>
+        <strong><%= news.title %></strong>
+    </div>
+</section>
+
+<section class="news-detail-page">
+    <div class="container news-detail-layout">
+        <article class="news-article">
+            <% if (news.summary) { %>
+                <p class="news-lead"><%= news.summary %></p>
+            <% } %>
+
+            <% String(news.content || "").split(/\r?\n/).filter(Boolean).forEach(paragraph => { %>
+                <p><%= paragraph %></p>
+            <% }) %>
+        </article>
+
+        <aside class="news-related">
+            <h3>Tin liên quan</h3>
+            <% if (!relatedNews || relatedNews.length === 0) { %>
+                <p>Chưa có tin liên quan.</p>
+            <% } %>
+
+            <% (relatedNews || []).forEach(item => { %>
+                <a href="/news/<%= item.slug %>">
+                    <img src="<%= item.image || '/images/news/news1.jpg' %>" alt="<%= item.title %>">
+                    <span><%= item.title %></span>
+                </a>
+            <% }) %>
+        </aside>
+    </div>
+</section>
+
+<%- include("../partials/client-footer") %>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

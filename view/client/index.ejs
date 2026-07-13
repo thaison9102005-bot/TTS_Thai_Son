@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VietBlueTour</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/typography.css">
+</head>
+
+<body>
+<%- include("../partials/client-header") %>
+
+<%
+    const fallbackHomeBanners = [
+        {
+            title: "Bạn Đang Có Kế Hoạch Đi Du Lịch?",
+            subtitle: "Dù bất cứ nơi đâu, lên rừng hay xuống biển, VIETBLUETOUR đều có những gợi ý phù hợp với bạn.",
+            image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=80",
+            link: "/tour",
+            buttonText: "Khám phá ngay"
+        },
+        {
+            title: "Bạn Đang Có Kế Hoạch Đi Du Lịch?",
+            subtitle: "Dù bất cứ nơi đâu, lên rừng hay xuống biển, VIETBLUETOUR đều có những gợi ý phù hợp với bạn.",
+            image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80",
+            link: "/tour",
+            buttonText: "Khám phá ngay"
+        },
+        {
+            title: "Bạn Đang Có Kế Hoạch Đi Du Lịch?",
+            subtitle: "Dù bất cứ nơi đâu, lên rừng hay xuống biển, VIETBLUETOUR đều có những gợi ý phù hợp với bạn.",
+            image: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1800&q=80",
+            link: "/tour",
+            buttonText: "Khám phá ngay"
+        }
+    ];
+    const heroBanners = (typeof homeBanners !== "undefined" && homeBanners && homeBanners.length)
+        ? homeBanners
+        : fallbackHomeBanners;
+    const heroContent = heroBanners[0] || fallbackHomeBanners[0];
+
+    const fallbackHomeNews = [
+        {
+            title: "Kinh nghiệm du lịch Phú Quốc tự túc",
+            summary: "Gợi ý lịch trình, chi phí và những địa điểm check-in nổi bật dành cho chuyến đi của bạn.",
+            image: "/images/news/news1.jpg",
+            slug: "",
+            dateText: "02/07/2026"
+        },
+        {
+            title: "Top điểm đến mùa hè được yêu thích",
+            summary: "Những bãi biển đẹp, khí hậu mát mẻ và lịch trình phù hợp cho gia đình trong dịp hè.",
+            image: "/images/news/news2.jpg",
+            slug: "",
+            dateText: "30/06/2026"
+        },
+        {
+            title: "Những lưu ý khi xin Visa du lịch",
+            summary: "Chuẩn bị hồ sơ đầy đủ và các kinh nghiệm giúp tăng tỷ lệ đậu Visa ngay từ lần đầu.",
+            image: "/images/news/news3.jpg",
+            slug: "",
+            dateText: "28/06/2026"
+        }
+    ];
+    const homeNewsList = (typeof homeNews !== "undefined" && homeNews && homeNews.length)
+        ? homeNews
+        : fallbackHomeNews;
+%>
+
+ <!-- HERO SLIDER -->
+<section class="hero">
+
+    <% heroBanners.forEach((banner, index) => { %>
+        <div class="hero-slide <%= index === 0 ? 'active' : '' %>">
+            <img src="<%= banner.image %>" alt="<%= banner.title %>">
+        </div>
+    <% }) %>
+
+    <div class="overlay">
+
+        <div class="hero-content">
+
+            <h1><%= heroContent.title %></h1>
+
+            <p>
+                <%= heroContent.subtitle %>
+            </p>
+
+            <a href="<%= heroContent.link === '/tour-trong-nuoc' ? '/tour' : (heroContent.link || '/tour') %>" class="hero-btn">
+                <%= heroContent.buttonText || 'Khám phá ngay' %>
+            </a>
+
+<div class="search-tour">
+
+    <div class="search-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <select id="homeStart">
+            <option value="all">Điểm khởi hành</option>
+            <option value="ha-noi">Hà Nội</option>
+            <option value="hcm">TP. Hồ Chí Minh</option>
+            <option value="da-nang">Đà Nẵng</option>
+        </select>
+    </div>
+
+    <div class="search-item">
+        <i class="fa-solid fa-earth-asia"></i>
+        <input id="homeKeyword" type="text" placeholder="Nhập điểm đến...">
+    </div>
+
+    <div class="search-item">
+        <i class="fa-regular fa-calendar-days"></i>
+        <input id="homeDate" type="date">
+    </div>
+
+    <button type="button" id="homeSearchBtn">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        Tìm kiếm
+    </button>
+
+</div>
+
+        </div>
+
+    </div>
+
+    <div class="dots">
+        <% heroBanners.forEach((banner, index) => { %>
+            <span class="dot <%= index === 0 ? 'active' : '' %>"></span>
+        <% }) %>
+    </div>
+
+</section>
+    <!-- DỊCH VỤ -->
+    <section class="service">
+        <div class="container">
+            <div class="service-box hotel">
+                <i class="fa-solid fa-hotel"></i>
+                <h3>KHÁCH SẠN</h3>
+                <p>Hệ thống khách sạn chất lượng trên toàn quốc.</p>
+            </div>
+
+            <div class="service-box car">
+                <i class="fa-solid fa-car-side"></i>
+                <h3>THUÊ XE</h3>
+                <p>Xe du lịch đời mới, phục vụ chuyên nghiệp.</p>
+            </div>
+
+            <div class="service-box visa">
+                <i class="fa-solid fa-passport"></i>
+                <h3>VISA</h3>
+                <p>Hỗ trợ làm Visa nhanh chóng và uy tín.</p>
+            </div>
+
+            <div class="service-box plane">
+                <i class="fa-solid fa-plane"></i>
+                <h3>VÉ MÁY BAY</h3>
+                <p>Vé giá tốt, nhiều chương trình ưu đãi.</p>
+            </div>
+        </div>
+    </section>
+
+<!-- TOUR NỔI BẬT -->
+<section class="tour">
+    <div class="container">
+        <div class="title">
+            <h2>TOUR NỔI BẬT</h2>
+            <p>Những tour được khách hàng lựa chọn nhiều nhất</p>
+        </div>
+
+        <div class="tour-list">
+            <div class="tour-card">
+                <img src="/images/tour/tour1.jpg" alt="Đà Nẵng">
+                <div class="tour-content">
+                    <h3>Đà Nẵng - Hội An</h3>
+                    <p>3 Ngày 2 Đêm</p>
+                    <div class="tour-price">
+                        <del>6.990.000 VNĐ</del>
+                        <span>5.990.000 VNĐ</span>
+                    </div>
+                    <a href="/tour-detail">Xem chi tiết</a>
+                </div>
+            </div>
+
+            <div class="tour-card">
+                <img src="/images/tour/tour2.jpg" alt="Phú Quốc">
+                <div class="tour-content">
+                    <h3>Phú Quốc</h3>
+                    <p>4 Ngày 3 Đêm</p>
+                    <div class="tour-price">
+                        <del>7.490.000 VNĐ</del>
+                        <span>6.490.000 VNĐ</span>
+                    </div>
+                    <a href="/tour-detail">Xem chi tiết</a>
+                </div>
+            </div>
+
+            <div class="tour-card">
+                <img src="/images/tour/tour3.jpg" alt="Thái Lan">
+                <div class="tour-content">
+                    <h3>Thái Lan</h3>
+                    <p>5 Ngày 4 Đêm</p>
+                    <div class="tour-price">
+                        <del>9.990.000 VNĐ</del>
+                        <span>8.990.000 VNĐ</span>
+                    </div>
+                    <a href="/tour-detail">Xem chi tiết</a>
+                </div>
+            </div>
+
+            <div class="tour-card">
+                <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=800&q=80" alt="Singapore">
+                <div class="tour-content">
+                    <h3>Singapore</h3>
+                    <p>4 Ngày 3 Đêm</p>
+                    <div class="tour-price">
+                        <del>10.990.000 VNĐ</del>
+                        <span>9.990.000 VNĐ</span>
+                    </div>
+                    <a href="/tour-detail">Xem chi tiết</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMBO & VOUCHER -->
+<section class="combo">
+    <div class="container">
+
+        <div class="title">
+            <h2>COMBO & VOUCHER</h2>
+            <p>Ưu đãi hấp dẫn dành riêng cho kỳ nghỉ của bạn</p>
+        </div>
+
+        <div class="combo-list">
+
+            <div class="combo-card">
+
+                <span class="discount">
+                    -30%
+                </span>
+
+                <img src="/images/combo/combo1.jpg" alt="Combo Phú Quốc">
+
+                <div class="combo-content">
+
+                    <h3>Combo Phú Quốc</h3>
+
+                    <p>3 Ngày 2 Đêm</p>
+
+                    <div class="combo-price">
+
+                        <del>7.990.000 VNĐ</del>
+
+                        <span>5.490.000 VNĐ</span>
+
+                    </div>
+
+                    <a href="/combo">
+                        Xem ngay
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="combo-card">
+
+                <span class="discount">
+                    -25%
+                </span>
+
+                <img src="/images/combo/combo2.jpg" alt="Combo Đà Nẵng">
+
+                <div class="combo-content">
+
+                    <h3>Combo Đà Nẵng</h3>
+
+                    <p>4 Ngày 3 Đêm</p>
+
+                    <div class="combo-price">
+
+                        <del>8.490.000 VNĐ</del>
+
+                        <span>6.390.000 VNĐ</span>
+
+                    </div>
+
+                    <a href="/combo">
+                        Xem ngay
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="combo-card">
+
+                <span class="discount">
+                    -35%
+                </span>
+
+                <img src="/images/combo/combo3.jpg" alt="Combo Singapore">
+
+                <div class="combo-content">
+
+                    <h3>Combo Singapore</h3>
+
+                    <p>4 Ngày 3 Đêm</p>
+
+                    <div class="combo-price">
+
+                        <del>12.990.000 VNĐ</del>
+
+                        <span>9.990.000 VNĐ</span>
+
+                    </div>
+
+                    <a href="/combo">
+                        Xem ngay
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<!-- TOUR TRONG NƯỚC -->
+<section class="domestic">
+    <div class="container">
+
+        <div class="title">
+            <h2>TOUR TRONG NƯỚC</h2>
+            <p>Khám phá những điểm đến nổi bật tại Việt Nam</p>
+        </div>
+
+        <div class="destination-list">
+
+            <div class="destination-card">
+                <img src="/images/destination/halong.jpg" alt="Hạ Long">
+
+                <div class="destination-overlay">
+                    <h3>Hạ Long</h3>
+                    <p>12 Tour hấp dẫn</p>
+
+                    <a href="/tour-trong-nuoc?destination=ha-long">
+                        Khám phá
+                    </a>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="/images/destination/danang.jpg" alt="Đà Nẵng">
+
+                <div class="destination-overlay">
+                    <h3>Đà Nẵng</h3>
+                    <p>18 Tour hấp dẫn</p>
+
+                    <a href="/tour-trong-nuoc?destination=da-nang">
+                        Khám phá
+                    </a>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="/images/destination/phuquoc.jpg" alt="Phú Quốc">
+
+                <div class="destination-overlay">
+                    <h3>Phú Quốc</h3>
+                    <p>10 Tour hấp dẫn</p>
+
+                    <a href="/tour-trong-nuoc?destination=phu-quoc">
+                        Khám phá
+                    </a>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="/images/destination/dalat.jpg" alt="Đà Lạt">
+
+                <div class="destination-overlay">
+                    <h3>Đà Lạt</h3>
+                    <p>15 Tour hấp dẫn</p>
+
+                    <a href="/tour-trong-nuoc?destination=da-lat">
+                        Khám phá
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<!-- TOUR NƯỚC NGOÀI -->
+<section class="international">
+    <div class="container">
+
+        <div class="title">
+            <h2>TOUR NƯỚC NGOÀI</h2>
+            <p>Những hành trình quốc tế được yêu thích</p>
+        </div>
+
+        <div class="destination-list">
+
+            <div class="destination-card">
+                <img src="/images/destination/thailand.jpg" alt="Thái Lan">
+                <div class="destination-overlay">
+                    <h3>Thái Lan</h3>
+                    <p>25 Tour hấp dẫn</p>
+                    <a href="/tour-nuoc-ngoai?country=thai-lan">Khám phá</a>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="/images/destination/korea.jpg" alt="Hàn Quốc">
+                <div class="destination-overlay">
+                    <h3>Hàn Quốc</h3>
+                    <p>18 Tour hấp dẫn</p>
+                    <a href="/tour-nuoc-ngoai?country=han-quoc">Khám phá</a>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="/images/destination/japan.jpg" alt="Nhật Bản">
+                <div class="destination-overlay">
+                    <h3>Nhật Bản</h3>
+                    <p>20 Tour hấp dẫn</p>
+                    <a href="/tour-nuoc-ngoai?country=nhat-ban">Khám phá</a>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="/images/destination/singapore.jpg" alt="Singapore">
+                <div class="destination-overlay">
+                    <h3>Singapore</h3>
+                    <p>15 Tour hấp dẫn</p>
+                    <a href="/tour-nuoc-ngoai?country=singapore">Khám phá</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<!-- TIN TỨC -->
+<section class="news">
+
+    <div class="container">
+
+        <div class="title">
+            <h2>TIN TỨC DU LỊCH</h2>
+            <p>Cập nhật thông tin, kinh nghiệm và xu hướng du lịch mới nhất</p>
+        </div>
+
+        <div class="news-list">
+
+            <% homeNewsList.forEach((item) => { %>
+                <div class="news-card">
+
+                    <img src="<%= item.image || '/images/news/news1.jpg' %>" alt="<%= item.title %>">
+
+                    <div class="news-content">
+
+                        <span class="news-date">
+                            <i class="fa-regular fa-calendar"></i>
+                            <%= item.dateText || (item.createdAt ? item.createdAt.toLocaleDateString("vi-VN") : "") %>
+                        </span>
+
+                        <h3><%= item.title %></h3>
+
+                        <p><%= item.summary || "" %></p>
+
+                        <a href="<%= item.slug ? ('/news/' + item.slug) : '/news' %>">
+                            Đọc thêm
+                        </a>
+
+                    </div>
+
+                </div>
+            <% }) %>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ĐÁNH GIÁ KHÁCH HÀNG -->
+<section class="testimonial">
+
+    <div class="container">
+
+        <div class="title">
+            <h2>KHÁCH HÀNG NÓI GÌ VỀ CHÚNG TÔI?</h2>
+            <p>Những đánh giá chân thực sau mỗi hành trình cùng VietBlueTour</p>
+        </div>
+
+        <div class="testimonial-list">
+
+            <div class="testimonial-card">
+
+                <img src="/images/customer/customer1.jpg" alt="Khách hàng">
+
+                <h3>Cam</h3>
+
+                <span>Tour Phú Quốc</span>
+
+                <div class="stars">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <p>
+                    Chuyến đi rất tuyệt vời, hướng dẫn viên nhiệt tình,
+                    lịch trình hợp lý và dịch vụ vượt mong đợi.
+                </p>
+
+            </div>
+
+            <div class="testimonial-card">
+
+                <img src="/images/customer/customer2.jpg" alt="Khách hàng">
+
+                <h3>Kem</h3>
+
+                <span>Tour Đà Nẵng</span>
+
+                <div class="stars">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <p>
+                    Gia đình mình rất hài lòng.
+                    Khách sạn đẹp, xe đưa đón đúng giờ,
+                    đồ ăn ngon.
+                </p>
+
+            </div>
+
+            <div class="testimonial-card">
+
+                <img src="/images/customer/customer3.jpg" alt="Khách hàng">
+
+                <h3>Thu Trang</h3>
+
+                <span>Dịch vụ Visa</span>
+
+                <div class="stars">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <p>
+                    Hồ sơ được xử lý nhanh,
+                    nhân viên tư vấn rất tận tình.
+                    Chắc chắn sẽ quay lại.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- LÝ DO CHỌN VIETBLUETOUR -->
+<section class="why">
+
+    <div class="container">
+
+        <div class="title">
+            <h2>TẠI SAO CHỌN VIETBLUETOUR?</h2>
+            <p>Cam kết mang đến cho khách hàng những trải nghiệm du lịch chất lượng và đáng nhớ.</p>
+        </div>
+
+        <div class="why-list">
+
+            <div class="why-card">
+                <i class="fa-solid fa-medal"></i>
+                <h3>Dịch vụ chất lượng</h3>
+                <p>Lịch trình được thiết kế khoa học, dịch vụ chuyên nghiệp và tận tâm.</p>
+            </div>
+
+            <div class="why-card">
+                <i class="fa-solid fa-wallet"></i>
+                <h3>Chi phí hợp lý</h3>
+                <p>Giá tour cạnh tranh cùng nhiều chương trình ưu đãi hấp dẫn.</p>
+            </div>
+
+            <div class="why-card">
+                <i class="fa-solid fa-headset"></i>
+                <h3>Hỗ trợ 24/7</h3>
+                <p>Đội ngũ tư vấn luôn sẵn sàng hỗ trợ khách hàng mọi lúc.</p>
+            </div>
+
+            <div class="why-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Uy tín - An toàn</h3>
+                <p>Luôn đặt sự an toàn và trải nghiệm của khách hàng lên hàng đầu.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+    <!-- THỐNG KÊ -->
+    <section class="counter">
+        <div class="container">
+            <div class="counter-box">
+                <div class="counter-item">
+                    <i class="fa-solid fa-users"></i>
+                    <h2>25.000+</h2>
+                    <p>Khách hàng</p>
+                </div>
+
+                <div class="counter-item">
+                    <i class="fa-solid fa-plane-departure"></i>
+                    <h2>1.200+</h2>
+                    <p>Tour đã tổ chức</p>
+                </div>
+
+                <div class="counter-item">
+                    <i class="fa-solid fa-earth-asia"></i>
+                    <h2>35+</h2>
+                    <p>Quốc gia</p>
+                </div>
+
+                <div class="counter-item">
+                    <i class="fa-solid fa-award"></i>
+                    <h2>15+</h2>
+                    <p>Năm kinh nghiệm</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<%- include("../partials/client-footer") %>
+
+<!-- ==========================
+     POPUP ĐẶT TOUR
+========================== -->
+
+<div class="booking-modal" id="bookingModal">
+
+    <div class="booking-box">
+
+        <span class="close-booking">&times;</span>
+
+        <h2>ĐẶT TOUR</h2>
+
+        <form>
+
+            <input type="text" placeholder="Họ và tên" required>
+
+            <input type="tel" placeholder="Số điện thoại" required>
+
+            <input type="email" placeholder="Email" required>
+
+            <input type="date" required>
+
+<button type="submit" id="sendBooking">
+    Gửi yêu cầu
+</button>
+        </form>
+    </div>
+</div>
+
+<script src="/js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!-- LOADING -->
+<div id="loading">
+    <div class="loading-box">
+        <h2>VIETBLUETOUR</h2>
+        <div class="loader"></div>
+        <p>Đang tải website...</p>
+    </div>
+</div>
+
+<!-- FLOATING CONTACT -->
+<div class="floating">
+    <a href="tel:0969691889" class="contact-btn hotline">
+        <i class="fas fa-phone"></i>
+        <span>Hotline</span>
+    </a>
+
+    <a href="https://m.me/" target="_blank" class="contact-btn messenger">
+        <i class="fab fa-facebook-messenger"></i>
+        <span>Messenger</span>
+    </a>
+
+    <a href="#" class="contact-btn zalo">
+        <img src="/images/icon/zalo.jpg" alt="Zalo">
+        <span>Zalo</span>
+    </a>
+</div>
+
+<a href="#" class="top" title="Lên đầu trang">
+    <i class="fa-solid fa-arrow-up"></i>
+</a>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <div class="container">
+        <div class="top-left">
+            <span><i class="fa-solid fa-phone"></i> (024) 7302 1889</span>
+            <span><i class="fa-solid fa-mobile-screen"></i> 0969 691 889</span>
+            <span><i class="fa-solid fa-envelope"></i> info@vietbluetour.com</span>
+        </div>
+
+        <div class="top-right">
+            <a href="#"><i class="fa-solid fa-star"></i> Cảm nhận khách hàng</a>
+            <a href="/about"><i class="fa-solid fa-circle-info"></i> Giới thiệu</a>
+            <a href="/contact"><i class="fa-solid fa-headset"></i> Liên hệ</a>
+            <a href="#"><i class="fa-solid fa-earth-asia"></i> Tiếng Việt</a>
+        </div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <nav>
+            <a href="/" class="logo">
+                <img src="/images/logo/logo.png" alt="VietBlueTour">
+            </a>
+
+            <ul>
+                <li><a href="/">Trang chủ</a></li>
+                <li><a href="/tour">Tất cả tour</a></li>
+                <li><a href="/tour-trong-nuoc">Tour trong nước</a></li>
+                <li><a href="/tour-nuoc-ngoai">Tour nước ngoài</a></li>
+                <li><a href="/visa">Visa</a></li>
+                <li><a href="/news">Tin tức</a></li>
+                <li><a href="/teambuilding">Team building & Galadiner</a></li>
+            </ul>
+
+            <div class="account-menu">
+                <button class="login-btn account-toggle" type="button" title="Tài khoản">
+                    <i class="fa-solid fa-user"></i>
+                </button>
+
+                <div class="account-dropdown">
+                    <div class="account-title">
+                        <i class="fa-solid fa-user-circle"></i>
+                        <span><%= currentCustomer ? ("Xin chào " + currentCustomer.fullName) : "Tài khoản" %></span>
+                    </div>
+
+                    <% if (currentCustomer) { %>
+                        <a href="/profile">
+                            <i class="fa-solid fa-id-card"></i>
+                            Hồ sơ
+                        </a>
+
+                        <a href="/my-bookings">
+                            <i class="fa-solid fa-suitcase-rolling"></i>
+                            Tour đã đặt
+                        </a>
+
+                        <a href="/logout">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Đăng xuất
+                        </a>
+                    <% } else { %>
+                        <a href="/login">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            Đăng nhập
+                        </a>
+
+                        <a href="/register">
+                            <i class="fa-solid fa-user-plus"></i>
+                            Đăng ký
+                        </a>
+
+                        <div class="account-divider"></div>
+
+                        <a href="/admin/login">
+                            <i class="fa-solid fa-lock"></i>
+                            Quản trị
+                        </a>
+                    <% } %>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour đã đặt - VietBlueTour</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/typography.css">
+</head>
+<body>
+<%- include("../partials/client-header") %>
+
+<section class="auth-banner">
+    <div class="auth-banner-content">
+        <span>VietBlueTour</span>
+        <h1>Tour đã đặt</h1>
+        <p>Theo dõi toàn bộ yêu cầu đặt tour của bạn.</p>
+    </div>
+</section>
+
+<section class="auth-page">
+    <div class="auth-card bookings-card">
+        <div class="auth-title">
+            <span><i class="fa-solid fa-suitcase-rolling"></i></span>
+            <div>
+                <h2>Tour đã đặt</h2>
+                <p>Tìm kiếm và sắp xếp các booking đã gửi.</p>
+            </div>
+        </div>
+
+        <form method="GET" action="/my-bookings" class="booking-filter">
+            <input type="text" name="keyword" value="<%= keyword || '' %>" placeholder="Tìm theo tên tour...">
+            <select name="sort">
+                <option value="newest" <%= sort === "newest" ? "selected" : "" %>>Mới nhất</option>
+                <option value="oldest" <%= sort === "oldest" ? "selected" : "" %>>Cũ nhất</option>
+            </select>
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i> Tìm
+            </button>
+            <a href="/my-bookings">Xóa lọc</a>
+        </form>
+
+        <% if (!bookingItems.length) { %>
+            <div class="empty-booking-state">
+                <div><i class="fa-regular fa-calendar-xmark"></i></div>
+                <h3>Chưa có tour nào</h3>
+                <p>Bạn chưa gửi yêu cầu đặt tour phù hợp với bộ lọc hiện tại.</p>
+                <a href="/tour">Khám phá tour</a>
+            </div>
+        <% } else { %>
+            <div class="booking-history">
+                <% bookingItems.forEach(function(item){ %>
+                    <%
+                        const booking = item.booking;
+                        const tour = item.tour || {};
+                        const image = tour.images && tour.images.length ? tour.images[0] : "/images/logo/logo.png";
+                        const totalPeople = Number(booking.adultQty || 0) + Number(booking.childQty || 0) + Number(booking.babyQty || 0);
+                    %>
+                    <article class="booking-history-item booking-history-card">
+                        <img src="<%= image %>" alt="<%= booking.tourName || 'Tour VietBlueTour' %>">
+
+                        <div class="booking-history-main">
+                            <h3><%= booking.tourName || "Tour VietBlueTour" %></h3>
+                            <p><i class="fa-regular fa-calendar-days"></i> Ngày khởi hành: <%= booking.departureDate || "Đang cập nhật" %></p>
+                            <p><i class="fa-solid fa-users"></i> Số lượng người: <%= totalPeople %></p>
+                            <p><i class="fa-regular fa-clock"></i> Ngày đặt: <%= booking.createdAt ? booking.createdAt.toLocaleDateString("vi-VN") : "" %></p>
+                        </div>
+
+                        <div class="booking-history-meta">
+                            <strong><%= Number(booking.totalPrice || 0).toLocaleString("vi-VN") %> VNĐ</strong>
+                            <span><%= booking.status || "Chờ xác nhận" %></span>
+                        </div>
+                    </article>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+</section>
+
+<%- include("../partials/client-footer") %>
+<script src="/js/main.js"></script>
+</body>
+</html>

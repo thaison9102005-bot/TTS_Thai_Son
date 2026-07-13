@@ -1,0 +1,68 @@
+<aside class="admin-sidebar">
+    <div class="brand-box">
+        <div class="brand-icon">
+            <i class="fa-solid fa-plane-departure"></i>
+        </div>
+        <div>
+            <h4>VietBlueTour</h4>
+            <span>Admin Panel</span>
+        </div>
+    </div>
+
+    <nav class="admin-menu">
+        <a href="/admin" class="<%= activePage === 'dashboard' ? 'active' : '' %>">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="/admin/bookings" class="<%= activePage === 'bookings' ? 'active' : '' %>">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>Quản lý Booking</span>
+        </a>
+
+        <a href="/admin/tours" class="<%= activePage === 'tours' ? 'active' : '' %>">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span>Quản lý Tour</span>
+        </a>
+
+        <a href="/admin/customers" class="<%= activePage === 'customers' ? 'active' : '' %>">
+            <i class="fa-solid fa-users"></i>
+            <span>Khách hàng</span>
+        </a>
+
+        <a href="/admin/news" class="<%= activePage === 'news' ? 'active' : '' %>">
+            <i class="fa-solid fa-newspaper"></i>
+            <span>Tin tức</span>
+        </a>
+
+        <a href="/admin/banners" class="<%= activePage === 'banners' ? 'active' : '' %>">
+            <i class="fa-solid fa-images"></i>
+            <span>Banner</span>
+        </a>
+
+        <a href="/admin/visas" class="<%= activePage === 'visas' ? 'active' : '' %>">
+            <i class="fa-solid fa-passport"></i>
+            <span>Visa</span>
+        </a>
+
+        <a href="/admin/teambuildings" class="<%= activePage === 'teambuildings' ? 'active' : '' %>">
+            <i class="fa-solid fa-people-group"></i>
+            <span>Team Building</span>
+        </a>
+
+        <a href="/admin/consultations" class="<%= activePage === 'consultations' ? 'active' : '' %>">
+            <i class="fa-solid fa-comments"></i>
+            <span>Tư vấn</span>
+        </a>
+
+        <a href="/">
+            <i class="fa-solid fa-globe"></i>
+            <span>Về Website</span>
+        </a>
+
+        <a href="/admin/logout" class="logout-link">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Đăng xuất</span>
+        </a>
+    </nav>
+</aside>
